@@ -81,6 +81,16 @@ section{padding-block:88px}
 .card p{color:var(--muted)}
 @media (max-width:720px){.grid{grid-template-columns:1fr}}
 
+/* capabilities */
+.caps{border-top:1px solid var(--line)}
+.cap{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:18px 0;border-bottom:1px solid var(--line);margin:0}
+.cap dt{font-family:var(--f-display);font-weight:600;font-size:17px}
+.cap dd{margin:0;color:var(--muted);max-width:62ch}
+.cap dd b{color:var(--ink);font-weight:600}
+.notes{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:40px}
+.notes .card p+p{margin-top:0}
+@media (max-width:720px){.cap{grid-template-columns:1fr;gap:4px}.notes{grid-template-columns:1fr}}
+
 /* steps */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;counter-reset:s}
 .step{border-top:2px solid var(--ink);padding-top:18px;display:flex;flex-direction:column;gap:8px}
@@ -123,6 +133,7 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--copper);outline-offse
     </a>
     <div class="links">
       <a href="#services">Services</a>
+      <a href="#capabilities">Capabilities</a>
       <a href="#how">How it works</a>
       <a href="#partners">Design partners</a>
       <a class="btn" href="#contact">Contact</a>
@@ -170,10 +181,31 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--copper);outline-offse
       <p>Built for teams that need quality assembly, but can't wait.</p>
     </div>
     <div class="grid">
-      <div class="card"><span class="mono">01 / BUILD</span><h3>Prototype assembly</h3><p>Small runs of surface-mount and through-hole boards, assembled and inspected by hand.</p></div>
+      <div class="card"><span class="mono">01 / BUILD</span><h3>Prototype assembly</h3><p>Small batch runs of single/double-sided boards, assembled and inspected by hand.</p></div>
       <div class="card"><span class="mono">02 / REVIEW</span><h3>Design for manufacturing</h3><p>We check your BOM and design files before building, and flag assembly problems early.</p></div>
       <div class="card"><span class="mono">03 / FIX</span><h3>Rework</h3><p>Quick board modifications, SMT and THT solder rework.</p></div>
       <div class="card"><span class="mono">04 / BRING-UP</span><h3>Bring-up and debug</h3><p>First power-on, basic testing and troubleshooting.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="capabilities" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <div class="label">Capabilities</div>
+      <h2>What we can build</h2>
+    </div>
+    <dl class="caps">
+      <div class="cap"><dt>Passives</dt><dd><b>0201 and larger</b></dd></div>
+      <div class="cap"><dt>Leaded ICs</dt><dd>SOIC, SSOP, TSSOP, MSOP, QFP/LQFP/TQFP, <b>down to 0.4 mm pitch</b></dd></div>
+      <div class="cap"><dt>Leadless ICs</dt><dd>QFN and DFN, <b>down to 0.5 mm pitch</b>. 0.4 mm with a stencil.</dd></div>
+      <div class="cap"><dt>Discretes</dt><dd>SOT-23, SOT-223, SOT-323, SOT-523, SOT-563, SOD-123, SOD-323, SMA/SMB/SMC, DPAK, D²PAK</dd></div>
+      <div class="cap"><dt>Modules</dt><dd>Castellated modules</dd></div>
+      <div class="cap"><dt>Through-hole</dt><dd>Connectors, headers and mixed SMT/THT boards</dd></div>
+    </dl>
+    <div class="notes">
+      <div class="card"><span class="mono">STENCILS</span><h3>Optional</h3><p>We don't need a stencil, but if you have one for your boards, send it along.</p></div>
+      <div class="card"><span class="mono">FUTURE</span><h3>Future capabilities</h3><p>BGA packages and passives below 0201.</p></div>
     </div>
   </div>
 </section>
