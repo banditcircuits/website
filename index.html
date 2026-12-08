@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bandit Circuits | Quick-turn PCB assembly in Los Angeles</title>
-<meta name="description" content="Quick-turn prototype PCB assembly in Los Angeles. 1–10 boards in 1–3 days, a free design review on every job, and a quote within a day.">
+<meta name="description" content="Quick-turn prototype PCB assembly in Los Angeles. 1–10 boards in 1–3 days, a free file check on every order, and a quote within a day.">
 <link rel="canonical" href="https://banditcircuits.com/">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"Bandit Circuits","url":"https://banditcircuits.com/","description":"Quick-turn prototype and low-volume PCB assembly for hardware startups, labs and student engineering teams.","email":"anthony@banditcircuits.com","telephone":"+1-301-412-9199","areaServed":[{"@type":"City","name":"Los Angeles"},{"@type":"Country","name":"United States"}],"knowsAbout":["PCB assembly","Prototype PCB assembly","Quick-turn PCB assembly","Low-volume PCB assembly","SMT assembly","PCB rework"]}
@@ -134,22 +134,56 @@ footer{border-top:1px solid var(--line);background:var(--surface)}
 .contact .rows{display:grid;gap:8px;margin-top:20px}
 .fine{border-top:1px solid var(--line);padding-block:20px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 a:focus-visible,.btn:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+/* nav dropdown */
+.dd{position:relative}
+.dd-btn{background:none;border:0;padding:0;font:inherit;font-size:15px;color:var(--muted);cursor:pointer}
+.dd:hover .dd-btn,.dd:focus-within .dd-btn{color:var(--ink)}
+.dd-menu{display:none;position:absolute;top:100%;left:-16px;padding-top:12px;min-width:240px}
+.dd-menu::before{content:"";position:absolute;inset:12px 0 0 0;background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+.dd-menu a{position:relative;display:block;padding:10px 16px;color:var(--muted)}
+.dd-menu a:first-child{margin-top:6px}.dd-menu a:last-child{margin-bottom:6px}
+.dd-menu a:hover{color:var(--ink)}
+.dd:hover .dd-menu,.dd:focus-within .dd-menu{display:block}
+.links .btn.primary{color:var(--on-blue)}
+@media (max-width:720px){.links .dd{display:none}}
+
+/* quote bar */
+.qwrap{grid-column:1/-1;margin-top:-8px}
+.qwrap .qbar{max-width:none;margin-top:0}
+.qbar{display:flex;flex-wrap:wrap;align-items:stretch;margin-top:32px;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;max-width:760px}
+.qbar label{display:flex;flex-direction:column;gap:4px;padding:12px 16px;border-right:1px solid var(--line);flex:1;min-width:130px}
+.qbar label span{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.qbar input,.qbar select{background:transparent;border:0;color:var(--ink);font:500 16px var(--f-body);padding:0;outline:none}
+.qbar select option{background:var(--surface)}
+.qbar button{border:0;background:var(--blue);color:var(--on-blue);font:600 16px var(--f-body);padding:0 28px;cursor:pointer;min-height:64px}
+.qbar button:hover{filter:brightness(1.08)}
+@media (max-width:720px){.qbar label{border-right:0;border-bottom:1px solid var(--line);min-width:100%}.qbar button{width:100%}}
+.qnote{margin-top:12px;color:var(--muted);font-size:14px}
+
 </style>
 </head>
 <body>
 
 <nav>
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="Bandit Circuits home">
+    <a class="logo" href="/" aria-label="Bandit Circuits home">
       <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#0f271c"/><path d="M9 23V9h7a4 4 0 0 1 0 8H9m7 0h1a3 3 0 0 1 0 6H9" fill="none" stroke="#2ec4ff" stroke-width="2.5"/></svg>
       Bandit Circuits
     </a>
     <div class="links">
-      <a href="#services">Services</a>
-      <a href="#capabilities">Capabilities</a>
-      <a href="#how">How it works</a>
+      <div class="dd">
+        <button class="dd-btn" aria-haspopup="true">Services <span aria-hidden="true">▾</span></button>
+        <div class="dd-menu">
+          <a href="/prototype-pcb-assembly/">Prototype PCB assembly</a>
+          <a href="/quick-turn-pcb-assembly/">Quick-turn PCB assembly</a>
+          <a href="/low-volume-pcb-assembly/">Low-volume PCB assembly</a>
+          <a href="/#services">Rework and bring-up</a>
+        </div>
+      </div>
+      <a href="/#capabilities">Capabilities</a>
+      <a href="/#how">How it works</a>
       <a href="/student-teams/">Student teams</a>
-      <a class="btn" href="#contact">Contact</a>
+      <a class="btn primary" href="/quote/">Get a quote</a>
     </div>
   </div>
 </nav>
@@ -159,11 +193,8 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--blue);outline-offset:
     <div>
       <div class="label">PCB assembly · Los Angeles</div>
       <h1 style="margin-top:14px">Prototype boards, assembled in LA. Back in days, not weeks.</h1>
-      <p class="lead">Bandit Circuits builds small runs of PCBs for hardware startups and student engineering teams. Every job gets a design review from engineers who have built flight hardware, and we deliver in person across LA.</p>
-      <div class="cta">
-        <a class="btn primary" href="mailto:anthony@banditcircuits.com?cc=trevor@banditcircuits.com&subject=Quote%20request">Get a quote</a>
-        <a class="btn" href="#capabilities">See capabilities</a>
-      </div>
+      <p class="lead">Bandit Circuits builds small runs of PCBs for hardware startups and student engineering teams. Every order gets a free file check from engineers who have built flight hardware, and we deliver in person across LA.</p>
+
     </div>
     <svg class="traces" viewBox="0 0 440 380" role="img" aria-label="Illustration of a circuit board: a microcontroller wired to a header and a crystal">
       <rect class="board" x="8" y="8" width="424" height="364" rx="16"/>
@@ -212,13 +243,22 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--blue);outline-offset:
       <rect class="can" x="312" y="144" width="36" height="52" rx="10"/>
       <text class="ref" x="366" y="174">Y1</text>
     </svg>
+    <div class="qwrap">
+      <form class="qbar" action="/quote/" method="get">
+        <label><span>Boards</span><input type="number" name="qty" min="1" value="5" aria-label="Number of boards"></label>
+        <label><span>Board type</span><select name="sides"><option>Double-sided</option><option>Single-sided</option><option>Not sure</option></select></label>
+        <label><span>Turnaround</span><select name="speed"><option>Fastest (1–3 days)</option><option>Within a week</option><option>Flexible</option></select></label>
+        <button type="submit">Get a quote</button>
+      </form>
+      <p class="qnote">Upload your files on the next step. Quotes usually within a day.</p>
+    </div>
   </div>
 </header>
 
 <div class="specbar"><div class="wrap specs">
   <div class="spec"><b>1–10</b><span>boards per prototype run</span></div>
   <div class="spec"><b>1–3 days</b><span>target turnaround</span></div>
-  <div class="spec"><b>Free</b><span>design review on every job</span></div>
+  <div class="spec"><b>Free</b><span>file check on every order</span></div>
   <div class="spec"><b>LA</b><span>pickup and drop-off</span></div>
 </div></div>
 
@@ -232,7 +272,7 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--blue);outline-offset:
     </div>
     <div class="grid">
       <div class="card"><span class="mono">01 / BUILD</span><h3>Prototype assembly</h3><p>Small batch runs of single/double-sided boards, assembled and inspected by hand.</p></div>
-      <div class="card"><span class="mono">02 / REVIEW</span><h3>Design for manufacturing</h3><p>We check your BOM and design files before building, and flag assembly problems early.</p></div>
+      <div class="card"><span class="mono">02 / REVIEW</span><h3>File check and design review</h3><p>Every order gets a free check of your BOM and files for assembly problems. Add a full schematic and layout review when you want a second set of eyes.</p></div>
       <div class="card"><span class="mono">03 / FIX</span><h3>Rework</h3><p>Quick board modifications, SMT and THT solder rework.</p></div>
       <div class="card"><span class="mono">04 / BRING-UP</span><h3>Bring-up and debug</h3><p>First power-on, basic testing and troubleshooting.</p></div>
     </div>
@@ -269,7 +309,7 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--blue);outline-offset:
     </div>
     <div class="steps">
       <div class="step"><h3>Send your files</h3><p>Project files and BOM. Supply your own parts or have us order them.</p></div>
-      <div class="step"><h3>We review and quote</h3><p>A design review and a clear quote and timeline, usually within a day.</p></div>
+      <div class="step"><h3>We check and quote</h3><p>A free file check plus a clear quote and timeline, usually within a day.</p></div>
       <div class="step"><h3>We build and deliver</h3><p>Boards assembled, inspected and dropped off to you in LA, or shipped.</p></div>
     </div>
   </div>
@@ -320,9 +360,9 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--blue);outline-offset:
           <span class="mono">+1 718-753-9323 · Los Angeles, CA</span>
         </div>
       </div>
-      <a class="btn primary" href="mailto:anthony@banditcircuits.com?cc=trevor@banditcircuits.com&subject=Quote%20request">Get a quote</a>
+      <a class="btn primary" href="/quote/">Get a quote</a>
     </div>
-    <div class="fine"><span>© 2026 Bandit Circuits</span><span><a href="/prototype-pcb-assembly/">Prototype</a> · <a href="/quick-turn-pcb-assembly/">Quick-turn</a> · <a href="/low-volume-pcb-assembly/">Low-volume</a> · <a href="/student-teams/">Student teams</a></span><span class="mono">Made in LA</span></div>
+    <div class="fine"><span>© 2026 Bandit Circuits</span><span><a href="/quote/">Get a quote</a> · <a href="/prototype-pcb-assembly/">Prototype</a> · <a href="/quick-turn-pcb-assembly/">Quick-turn</a> · <a href="/low-volume-pcb-assembly/">Low-volume</a> · <a href="/student-teams/">Student teams</a></span><span class="mono">Made in LA</span></div>
   </div>
 </footer>
 

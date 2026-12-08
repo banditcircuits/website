@@ -147,3 +147,29 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--blue);outline-offset:
 .related a:hover h3{color:var(--blue)}
 .related p{color:var(--muted);font-size:15px}
 @media (max-width:720px){.related{grid-template-columns:1fr}}
+
+/* nav dropdown */
+.dd{position:relative}
+.dd-btn{background:none;border:0;padding:0;font:inherit;font-size:15px;color:var(--muted);cursor:pointer}
+.dd:hover .dd-btn,.dd:focus-within .dd-btn{color:var(--ink)}
+.dd-menu{display:none;position:absolute;top:100%;left:-16px;padding-top:12px;min-width:240px}
+.dd-menu::before{content:"";position:absolute;inset:12px 0 0 0;background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+.dd-menu a{position:relative;display:block;padding:10px 16px;color:var(--muted)}
+.dd-menu a:first-child{margin-top:6px}.dd-menu a:last-child{margin-bottom:6px}
+.dd-menu a:hover{color:var(--ink)}
+.dd:hover .dd-menu,.dd:focus-within .dd-menu{display:block}
+.links .btn.primary{color:var(--on-blue)}
+@media (max-width:720px){.links .dd{display:none}}
+
+/* quote bar */
+.qwrap{grid-column:1/-1;margin-top:-8px}
+.qwrap .qbar{max-width:none;margin-top:0}
+.qbar{display:flex;flex-wrap:wrap;align-items:stretch;margin-top:32px;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;max-width:760px}
+.qbar label{display:flex;flex-direction:column;gap:4px;padding:12px 16px;border-right:1px solid var(--line);flex:1;min-width:130px}
+.qbar label span{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.qbar input,.qbar select{background:transparent;border:0;color:var(--ink);font:500 16px var(--f-body);padding:0;outline:none}
+.qbar select option{background:var(--surface)}
+.qbar button{border:0;background:var(--blue);color:var(--on-blue);font:600 16px var(--f-body);padding:0 28px;cursor:pointer;min-height:64px}
+.qbar button:hover{filter:brightness(1.08)}
+@media (max-width:720px){.qbar label{border-right:0;border-bottom:1px solid var(--line);min-width:100%}.qbar button{width:100%}}
+.qnote{margin-top:12px;color:var(--muted);font-size:14px}
