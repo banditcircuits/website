@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bandit Circuits | Quick-turn PCB assembly in Los Angeles</title>
+<meta name="description" content="Quick-turn prototype PCB assembly in Los Angeles. 1–10 boards in 1–3 days, a free design review on every job, and a quote within a day.">
+<link rel="canonical" href="https://banditcircuits.com/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Bandit Circuits","url":"https://banditcircuits.com/","description":"Quick-turn prototype and low-volume PCB assembly for hardware startups, labs and student engineering teams.","email":"anthony@banditcircuits.com","telephone":"+1-301-412-9199","areaServed":[{"@type":"City","name":"Los Angeles"},{"@type":"Country","name":"United States"}],"knowsAbout":["PCB assembly","Prototype PCB assembly","Quick-turn PCB assembly","Low-volume PCB assembly","SMT assembly","PCB rework"]}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f271c'/%3E%3Cpath d='M8 22V10h7a4 4 0 0 1 0 8h-7m7 0h1a4 4 0 0 1 0 8' fill='none' stroke='%232ec4ff' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Matte solder-mask green, electric-blue traces and accents. */
+:root{
+  --paper:#173a2a; --surface:#1d4533; --ink:#eef5f0; --muted:#b0c9bb; --line:#2d5a44;
+  --mask:#0f271c; --tin:#d3dcd7;
+  --blue:#2ec4ff; --on-blue:#06201a;
+  --f-display:"Space Grotesk",system-ui,sans-serif; --f-body:"Inter",system-ui,sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--f-body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+.mono{font-family:var(--f-mono);font-size:13px;letter-spacing:.04em}
+.label{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+h1,h2,h3{font-family:var(--f-display);line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,6vw,64px);letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.6vw,40px);letter-spacing:-.01em}
+h3{font-size:19px}
+p{margin:0;max-width:62ch}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--f-display);font-weight:700;font-size:19px}
+.logo svg{width:28px;height:28px}
+.links{display:flex;gap:24px;align-items:center}
+.links a{text-decoration:none;font-size:15px;color:var(--muted)}
+.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:15px;padding:12px 20px;border-radius:6px;border:1.5px solid var(--ink);transition:transform .12s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:var(--on-blue)}
+.links .btn{padding:8px 14px;color:var(--ink)}
+@media (max-width:720px){.links a:not(.btn){display:none}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:32px 32px;background-position:-1px -1px}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--paper) 35%,color-mix(in srgb,var(--paper) 60%,transparent))}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-block:88px 96px}
+.hero p.lead{font-size:19px;color:var(--muted);margin-top:20px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.traces{width:100%;max-width:440px;justify-self:end}
+.traces .board{fill:var(--surface);stroke:var(--line);stroke-width:2}
+.traces .t{fill:none;stroke:var(--blue);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.traces .pad{fill:var(--tin)}
+.traces .leads{stroke:var(--tin);stroke-width:14;stroke-dasharray:4 6}
+.traces .body{fill:#111514}
+.traces .can{fill:#2b302f;stroke:var(--tin);stroke-width:2}
+.traces .cap{fill:#b79e74}
+.traces .drill{fill:var(--mask)}
+.traces .via{fill:var(--mask);stroke:var(--blue);stroke-width:3}
+.traces .hole{fill:var(--mask);stroke:var(--tin);stroke-width:4}
+.traces .silk{fill:none;stroke:var(--ink);stroke-width:1.5;opacity:.7}
+.traces .ref{font:500 11px var(--f-mono);fill:var(--ink);opacity:.75;text-anchor:middle}
+.traces .mark{font:500 10px var(--f-mono);fill:#5d6a66;text-anchor:middle}
+@media (max-width:820px){.hero .wrap{grid-template-columns:1fr;padding-block:56px 64px}.traces{display:none}}
+
+/* spec strip */
+.specbar{border-bottom:1px solid var(--line);background:var(--surface)}
+.specs{display:grid;grid-template-columns:repeat(4,1fr)}
+.spec:first-child{padding-left:0}
+.spec{padding:24px 20px;border-right:1px solid var(--line)}
+.spec:last-child{border-right:0}
+.spec b{display:block;font-family:var(--f-display);font-size:24px}
+.spec span{color:var(--muted);font-size:14px}
+@media (max-width:720px){.specs{grid-template-columns:1fr 1fr}.spec:nth-child(3){padding-left:0}.spec:nth-child(2){border-right:0}.spec:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+
+section{padding-block:88px}
+.head{display:flex;flex-direction:column;gap:12px;margin-bottom:40px}
+.head p{color:var(--muted)}
+
+/* services */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card{background:var(--surface);padding:28px;display:flex;flex-direction:column;gap:10px}
+.card .mono{color:var(--blue)}
+.card p{color:var(--muted)}
+@media (max-width:720px){.grid{grid-template-columns:1fr}}
+
+/* capabilities */
+.caps{border-top:1px solid var(--line)}
+.cap{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:18px 0;border-bottom:1px solid var(--line);margin:0}
+.cap dt{font-family:var(--f-display);font-weight:600;font-size:17px}
+.cap dd{margin:0;color:var(--muted);max-width:62ch}
+.cap dd b{color:var(--ink);font-weight:600}
+.notes{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:40px}
+.notes .card p+p{margin-top:0}
+@media (max-width:720px){.cap{grid-template-columns:1fr;gap:4px}.notes{grid-template-columns:1fr}}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;counter-reset:s}
+.step{border-top:2px solid var(--ink);padding-top:18px;display:flex;flex-direction:column;gap:8px}
+.step::before{counter-increment:s;content:"0" counter(s);font-family:var(--f-mono);color:var(--blue);font-size:14px}
+.step p{color:var(--muted)}
+@media (max-width:720px){.steps{grid-template-columns:1fr}}
+
+/* partner band */
+.partner{background:var(--mask);color:#f1efe8}
+.partner .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
+.partner p{color:inherit;opacity:.85}
+.partner ul{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.partner li{display:flex;gap:10px}
+.partner li::before{content:"→";color:var(--blue)}
+.partner .label{color:var(--blue)}
+.partner .btn{border-color:currentColor}
+@media (max-width:820px){.partner .wrap{grid-template-columns:1fr}}
+
+/* about */
+.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px}
+.about p{color:var(--muted);margin-top:14px}
+@media (max-width:820px){.about{grid-template-columns:1fr;gap:16px}}
+
+/* contact */
+footer{border-top:1px solid var(--line);background:var(--surface)}
+.contact{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:32px;padding-block:72px}
+.contact a.big{font-family:var(--f-display);font-size:clamp(22px,3vw,30px);text-decoration:none;border-bottom:2px solid var(--blue)}
+.contact .rows{display:grid;gap:8px;margin-top:20px}
+.fine{border-top:1px solid var(--line);padding-block:20px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+a:focus-visible,.btn:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Bandit Circuits home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#0f271c"/><path d="M9 23V9h7a4 4 0 0 1 0 8H9m7 0h1a3 3 0 0 1 0 6H9" fill="none" stroke="#2ec4ff" stroke-width="2.5"/></svg>
+      Bandit Circuits
+    </a>
+    <div class="links">
+      <a href="#services">Services</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#how">How it works</a>
+      <a href="#partners">Design partners</a>
+      <a class="btn" href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="label">PCB assembly · Los Angeles</div>
+      <h1 style="margin-top:14px">Prototype boards, assembled in LA. Back in days, not weeks.</h1>
+      <p class="lead">Bandit Circuits builds small runs of PCBs for hardware startups and student engineering teams. Every job gets a design review from engineers who have built flight hardware, and we deliver in person across LA.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://tally.so/r/Vp5lJM" target="_blank" rel="noopener">Become a design partner</a>
+        <a class="btn" href="mailto:anthony@banditcircuits.com">Email us</a>
+      </div>
+    </div>
+    <svg class="traces" viewBox="0 0 440 380" role="img" aria-label="Illustration of a circuit board: a microcontroller wired to a header and a crystal">
+      <rect class="board" x="8" y="8" width="424" height="364" rx="16"/>
+      <circle class="hole" cx="32" cy="32" r="8"/><circle class="hole" cx="408" cy="32" r="8"/>
+      <circle class="hole" cx="32" cy="348" r="8"/><circle class="hole" cx="408" cy="348" r="8"/>
+      <!-- traces -->
+      <path class="t" d="M136 155 H100 L95 150 H60"/>
+      <path class="t" d="M136 175 H60"/>
+      <path class="t" d="M136 195 H100 L95 200 H60"/>
+      <path class="t" d="M136 205 H115 L95 225 H60"/>
+      <path class="t" d="M205 106 V72"/>
+      <path class="t" d="M229 72 H245 L262 55"/>
+      <path class="t" d="M264 135 H282 L300 117 V88"/>
+      <path class="t" d="M264 155 H295 L316 134 H330"/>
+      <path class="t" d="M264 185 H295 L316 206 H330"/>
+      <path class="t" d="M185 234 V262 L163 284 H96"/>
+      <path class="t" d="M215 234 V300"/>
+      <path class="t" d="M235 234 V250 L270 285 H372"/>
+      <circle class="via" cx="262" cy="55" r="6"/><circle class="via" cx="300" cy="88" r="6"/>
+      <circle class="via" cx="96" cy="284" r="6"/><circle class="via" cx="215" cy="300" r="6"/>
+      <circle class="via" cx="372" cy="285" r="6"/>
+      <!-- J1 header -->
+      <rect class="silk" x="44" y="134" width="32" height="107" rx="2"/>
+      <rect class="pad" x="51" y="141" width="18" height="18" rx="2"/>
+      <circle class="pad" cx="60" cy="175" r="9"/><circle class="pad" cx="60" cy="200" r="9"/><circle class="pad" cx="60" cy="225" r="9"/>
+      <circle class="drill" cx="60" cy="150" r="3.5"/><circle class="drill" cx="60" cy="175" r="3.5"/>
+      <circle class="drill" cx="60" cy="200" r="3.5"/><circle class="drill" cx="60" cy="225" r="3.5"/>
+      <text class="ref" x="60" y="126">J1</text>
+      <!-- U1 QFP -->
+      <line class="leads" x1="143" y1="133" x2="143" y2="209"/>
+      <line class="leads" x1="257" y1="133" x2="257" y2="209"/>
+      <line class="leads" x1="163" y1="113" x2="239" y2="113"/>
+      <line class="leads" x1="163" y1="227" x2="239" y2="227"/>
+      <rect class="body" x="150" y="120" width="100" height="100" rx="3"/>
+      <circle cx="161" cy="131" r="3" fill="#3b4643"/>
+      <text class="mark" x="200" y="174">BC-01</text>
+      <text class="ref" x="126" y="110">U1</text>
+      <!-- C1 decoupling cap -->
+      <rect class="pad" x="199" y="66" width="12" height="12" rx="1"/>
+      <rect class="pad" x="223" y="66" width="12" height="12" rx="1"/>
+      <rect class="cap" x="209" y="68" width="16" height="8"/>
+      <text class="ref" x="217" y="56">C1</text>
+      <!-- Y1 crystal -->
+      <rect class="pad" x="320" y="126" width="20" height="16" rx="2"/>
+      <rect class="pad" x="320" y="198" width="20" height="16" rx="2"/>
+      <rect class="can" x="312" y="144" width="36" height="52" rx="10"/>
+      <text class="ref" x="366" y="174">Y1</text>
+    </svg>
+  </div>
+</header>
+
+<div class="specbar"><div class="wrap specs">
+  <div class="spec"><b>1–10</b><span>boards per prototype run</span></div>
+  <div class="spec"><b>1–3 days</b><span>target turnaround</span></div>
+  <div class="spec"><b>Free</b><span>design review on every job</span></div>
+  <div class="spec"><b>LA</b><span>pickup and drop-off</span></div>
+</div></div>
+
+<main>
+<section id="services">
+  <div class="wrap">
+    <div class="head">
+      <div class="label">Services</div>
+      <h2>What we do</h2>
+      <p>Built for teams that need quality assembly, but can't wait.</p>
+    </div>
+    <div class="grid">
+      <div class="card"><span class="mono">01 / BUILD</span><h3>Prototype assembly</h3><p>Small batch runs of single/double-sided boards, assembled and inspected by hand.</p></div>
+      <div class="card"><span class="mono">02 / REVIEW</span><h3>Design for manufacturing</h3><p>We check your BOM and design files before building, and flag assembly problems early.</p></div>
+      <div class="card"><span class="mono">03 / FIX</span><h3>Rework</h3><p>Quick board modifications, SMT and THT solder rework.</p></div>
+      <div class="card"><span class="mono">04 / BRING-UP</span><h3>Bring-up and debug</h3><p>First power-on, basic testing and troubleshooting.</p></div>
+    </div>
+    <p style="margin-top:24px;color:var(--muted)">More on <a href="/prototype-pcb-assembly/">prototype PCB assembly</a>, <a href="/quick-turn-pcb-assembly/">quick-turn PCB assembly</a>, <a href="/low-volume-pcb-assembly/">low-volume PCB assembly</a> and <a href="/student-teams/">PCB assembly for student teams</a>.</p>
+  </div>
+</section>
+
+<section id="capabilities" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <div class="label">Capabilities</div>
+      <h2>What we can build</h2>
+    </div>
+    <dl class="caps">
+      <div class="cap"><dt>Passives</dt><dd><b>0201 and larger</b></dd></div>
+      <div class="cap"><dt>Leaded ICs</dt><dd>SOIC, SSOP, TSSOP, MSOP, QFP/LQFP/TQFP, <b>down to 0.4 mm pitch</b></dd></div>
+      <div class="cap"><dt>Leadless ICs</dt><dd>QFN and DFN, <b>down to 0.5 mm pitch</b>. 0.4 mm with a stencil.</dd></div>
+      <div class="cap"><dt>Discretes</dt><dd>SOT-23, SOT-223, SOT-323, SOT-523, SOT-563, SOD-123, SOD-323, SMA/SMB/SMC, DPAK, D²PAK</dd></div>
+      <div class="cap"><dt>Modules</dt><dd>Castellated modules</dd></div>
+      <div class="cap"><dt>Through-hole</dt><dd>Connectors, headers and mixed SMT/THT boards</dd></div>
+    </dl>
+    <div class="notes">
+      <div class="card"><span class="mono">STENCILS</span><h3>Optional</h3><p>We don't need stencils, but they are encouraged for fine-pitch assemblies and faster turnaround.</p></div>
+      <div class="card"><span class="mono">FUTURE</span><h3>Future capabilities</h3><p>BGA and LGA packages, and passives below 0201.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="how" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <div class="label">Process</div>
+      <h2>How it works</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>Send your files</h3><p>Project files and BOM. Supply your own parts or have us order them.</p></div>
+      <div class="step"><h3>We review and quote</h3><p>A design review and a clear quote and timeline, usually within a day.</p></div>
+      <div class="step"><h3>We build and deliver</h3><p>Boards assembled, inspected and dropped off to you in LA, or shipped.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="partner" id="partners">
+  <div class="wrap">
+    <div>
+      <div class="label">Design partner program</div>
+      <h2 style="margin-top:12px">Partnering with a few teams each season</h2>
+      <p style="margin-top:16px">We work closely with a small group of student teams and early startups as design partners while we build out the shop. Spots are limited and every application is reviewed.</p>
+      <ul>
+        <li>Hands-on assembly support and a design review, on terms we agree together</li>
+        <li>Pickup and drop-off in LA</li>
+        <li>In return: honest feedback and referrals if you like the work</li>
+      </ul>
+    </div>
+    <div>
+      <a class="btn primary" href="https://tally.so/r/Vp5lJM" target="_blank" rel="noopener">Apply in 2 minutes</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap about">
+    <div>
+      <div class="label">About</div>
+      <h2 style="margin-top:12px">Built by engineers who have shipped flight hardware</h2>
+    </div>
+    <div>
+      <p>Bandit Circuits was started by Trevor Lane and Anthony-Lee Sánchez, engineers on the avionics team at Icarus, a high-altitude drone company in El Segundo. We've lived the problem: waiting weeks for a handful of boards slows down everything a hardware team does.</p>
+      <p>We're starting with fast, prototype PCB assembly for LA teams, and building toward an automated electronics factory in the US.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <div class="label">Contact</div>
+        <h2 style="margin-top:12px">Have a board to build?</h2>
+        <div class="rows">
+          <a class="big" href="mailto:anthony@banditcircuits.com">anthony@banditcircuits.com</a>
+          <span class="mono">+1 301-412-9199 · Los Angeles, CA</span>
+          <a class="big" href="mailto:trevor@banditcircuits.com">trevor@banditcircuits.com</a>
+          <span class="mono">+1 718-753-9323 · Los Angeles, CA</span>
+        </div>
+      </div>
+      <a class="btn primary" href="https://tally.so/r/Vp5lJM" target="_blank" rel="noopener">Become a design partner</a>
+    </div>
+    <div class="fine"><span>© 2026 Bandit Circuits</span><span><a href="/prototype-pcb-assembly/">Prototype</a> · <a href="/quick-turn-pcb-assembly/">Quick-turn</a> · <a href="/low-volume-pcb-assembly/">Low-volume</a> · <a href="/student-teams/">Student teams</a></span><span class="mono">Made in LA</span></div>
+  </div>
+</footer>
+
+</body>
+</html>
