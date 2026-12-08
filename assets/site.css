@@ -1,8 +1,8 @@
-/* Matte solder-mask green, electric-blue traces and accents. */
+/* Black solder mask, electric-blue signal. */
 :root{
-  --paper:#173a2a; --surface:#1d4533; --ink:#eef5f0; --muted:#b0c9bb; --line:#2d5a44;
-  --mask:#0f271c; --tin:#d3dcd7;
-  --blue:#2ec4ff; --on-blue:#06201a;
+  --paper:#07090b; --surface:#0d1114; --ink:#eef3f6; --muted:#9aa7b0; --line:#1a2228;
+  --mask:#030405; --tin:#c9d1d6;
+  --blue:#2ec4ff; --on-blue:#021018;
   --f-display:"Space Grotesk",system-ui,sans-serif; --f-body:"Inter",system-ui,sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,monospace;
   color-scheme:dark;
 }

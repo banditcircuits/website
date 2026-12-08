@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bandit Circuits | Quick-turn PCB assembly in Los Angeles</title>
-<meta name="description" content="Quick-turn prototype PCB assembly in Los Angeles. 1–10 boards in 1–3 days, a free file check on every order, and a quote within a day.">
+<meta name="description" content="Quick-turn prototype PCB assembly in Los Angeles. 1–10 boards in 1–3 days, a free design review on every order, and a quote within a day.">
 <link rel="canonical" href="https://banditcircuits.com/">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"Bandit Circuits","url":"https://banditcircuits.com/","description":"Quick-turn prototype and low-volume PCB assembly for hardware startups, labs and student engineering teams.","email":"anthony@banditcircuits.com","telephone":"+1-301-412-9199","areaServed":[{"@type":"City","name":"Los Angeles"},{"@type":"Country","name":"United States"}],"knowsAbout":["PCB assembly","Prototype PCB assembly","Quick-turn PCB assembly","Low-volume PCB assembly","SMT assembly","PCB rework"]}
 </script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f271c'/%3E%3Cpath d='M8 22V10h7a4 4 0 0 1 0 8h-7m7 0h1a4 4 0 0 1 0 8' fill='none' stroke='%232ec4ff' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2310161b'/%3E%3Cpath d='M8 22V10h7a4 4 0 0 1 0 8h-7m7 0h1a4 4 0 0 1 0 8' fill='none' stroke='%232ec4ff' stroke-width='2.5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
 <style>
-/* Matte solder-mask green, electric-blue traces and accents. */
+/* Black solder mask, electric-blue signal. */
 :root{
-  --paper:#173a2a; --surface:#1d4533; --ink:#eef5f0; --muted:#b0c9bb; --line:#2d5a44;
-  --mask:#0f271c; --tin:#d3dcd7;
-  --blue:#2ec4ff; --on-blue:#06201a;
+  --paper:#07090b; --surface:#0d1114; --ink:#eef3f6; --muted:#9aa7b0; --line:#1a2228;
+  --mask:#030405; --tin:#c9d1d6;
+  --blue:#2ec4ff; --on-blue:#021018;
   --f-display:"Space Grotesk",system-ui,sans-serif; --f-body:"Inter",system-ui,sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,monospace;
   color-scheme:dark;
 }
@@ -58,11 +58,11 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 .hero p.lead{font-size:19px;color:var(--muted);margin-top:20px}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 .traces{width:100%;max-width:440px;justify-self:end}
-.traces .board{fill:var(--surface);stroke:var(--line);stroke-width:2}
+.traces .board{fill:#0b0f12;stroke:#26303a;stroke-width:2}
 .traces .t{fill:none;stroke:var(--blue);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .traces .pad{fill:var(--tin)}
 .traces .leads{stroke:var(--tin);stroke-width:14;stroke-dasharray:4 6}
-.traces .body{fill:#111514}
+.traces .body{fill:#030405;stroke:#2a333b;stroke-width:1.5}
 .traces .can{fill:#2b302f;stroke:var(--tin);stroke-width:2}
 .traces .cap{fill:#b79e74}
 .traces .drill{fill:var(--mask)}
@@ -88,11 +88,11 @@ section{padding-block:88px}
 .head p{color:var(--muted)}
 
 /* services */
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:48px 72px}
 .card{background:var(--surface);padding:28px;display:flex;flex-direction:column;gap:10px}
 .card .mono{color:var(--blue)}
 .card p{color:var(--muted)}
-@media (max-width:720px){.grid{grid-template-columns:1fr}}
+@media (max-width:720px){.grid{grid-template-columns:1fr;gap:48px}}
 
 /* capabilities */
 .caps{border-top:1px solid var(--line)}
@@ -100,19 +100,19 @@ section{padding-block:88px}
 .cap dt{font-family:var(--f-display);font-weight:600;font-size:17px}
 .cap dd{margin:0;color:var(--muted);max-width:62ch}
 .cap dd b{color:var(--ink);font-weight:600}
-.notes{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:40px}
+.notes{display:grid;grid-template-columns:repeat(2,1fr);gap:48px 72px;margin-top:64px}
 .notes .card p+p{margin-top:0}
 @media (max-width:720px){.cap{grid-template-columns:1fr;gap:4px}.notes{grid-template-columns:1fr}}
 
 /* steps */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;counter-reset:s}
-.step{border-top:2px solid var(--ink);padding-top:18px;display:flex;flex-direction:column;gap:8px}
-.step::before{counter-increment:s;content:"0" counter(s);font-family:var(--f-mono);color:var(--blue);font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:48px 80px}
+.step{display:flex;flex-direction:column;gap:8px}
+.step .mono{color:var(--blue)}
 .step p{color:var(--muted)}
 @media (max-width:720px){.steps{grid-template-columns:1fr}}
 
 /* partner band */
-.partner{background:var(--mask);color:#f1efe8}
+.partner{background:var(--mask);color:#f1efe8;border-block:1px solid var(--line)}
 .partner .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
 .partner p{color:inherit;opacity:.85}
 .partner ul{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
@@ -161,13 +161,15 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--blue);outline-offset:
 .qnote{margin-top:12px;color:var(--muted);font-size:14px}
 
 </style>
+<link rel="stylesheet" href="/assets/circuit.css">
+<script src="/assets/circuit.js"></script>
 </head>
 <body>
 
 <nav>
   <div class="wrap">
     <a class="logo" href="/" aria-label="Bandit Circuits home">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#0f271c"/><path d="M9 23V9h7a4 4 0 0 1 0 8H9m7 0h1a3 3 0 0 1 0 6H9" fill="none" stroke="#2ec4ff" stroke-width="2.5"/></svg>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#10161b"/><path d="M9 23V9h7a4 4 0 0 1 0 8H9m7 0h1a3 3 0 0 1 0 6H9" fill="none" stroke="#2ec4ff" stroke-width="2.5"/></svg>
       Bandit Circuits
     </a>
     <div class="links">
@@ -193,7 +195,7 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--blue);outline-offset:
     <div>
       <div class="label">PCB assembly · Los Angeles</div>
       <h1 style="margin-top:14px">Prototype boards, assembled in LA. Back in days, not weeks.</h1>
-      <p class="lead">Bandit Circuits builds small runs of PCBs for hardware startups and student engineering teams. Every order gets a free file check from engineers who have built flight hardware, and we deliver in person across LA.</p>
+      <p class="lead">Bandit Circuits builds small runs of PCBs for hardware startups and student engineering teams. Every job gets a design review from engineers who have built flight hardware, and we deliver in person across LA.</p>
 
     </div>
     <svg class="traces" viewBox="0 0 440 380" role="img" aria-label="Illustration of a circuit board: a microcontroller wired to a header and a crystal">
@@ -258,7 +260,7 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--blue);outline-offset:
 <div class="specbar"><div class="wrap specs">
   <div class="spec"><b>1–10</b><span>boards per prototype run</span></div>
   <div class="spec"><b>1–3 days</b><span>target turnaround</span></div>
-  <div class="spec"><b>Free</b><span>file check on every order</span></div>
+  <div class="spec"><b>Free</b><span>design review on every job</span></div>
   <div class="spec"><b>LA</b><span>pickup and drop-off</span></div>
 </div></div>
 
@@ -266,15 +268,15 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--blue);outline-offset:
 <section id="services">
   <div class="wrap">
     <div class="head">
-      <div class="label">Services</div>
+      <div class="label" data-tap>Services</div>
       <h2>What we do</h2>
       <p>Built for teams that need quality assembly, but can't wait.</p>
     </div>
     <div class="grid">
-      <div class="card"><span class="mono">01 / BUILD</span><h3>Prototype assembly</h3><p>Small batch runs of single/double-sided boards, assembled and inspected by hand.</p></div>
-      <div class="card"><span class="mono">02 / REVIEW</span><h3>File check and design review</h3><p>Every order gets a free check of your BOM and files for assembly problems. Add a full schematic and layout review when you want a second set of eyes.</p></div>
-      <div class="card"><span class="mono">03 / FIX</span><h3>Rework</h3><p>Quick board modifications, SMT and THT solder rework.</p></div>
-      <div class="card"><span class="mono">04 / BRING-UP</span><h3>Bring-up and debug</h3><p>First power-on, basic testing and troubleshooting.</p></div>
+      <a class="card ic" id="u1" data-tap href="/prototype-pcb-assembly/"><span class="ref">U1</span><span class="go" aria-hidden="true"></span><span class="mono">01 / BUILD</span><h3>Prototype assembly</h3><p>Small batch runs of single/double-sided boards, assembled and inspected by hand.</p></a>
+      <div class="card ic" id="u2" data-link="u1" data-pair data-match="svc"><span class="ref">U2</span><span class="mono">02 / REVIEW</span><h3>Design for manufacturing</h3><p>We check your BOM and design files before building, and flag assembly problems early.</p></div>
+      <div class="card ic" id="u3" data-tap><span class="ref">U3</span><span class="mono">03 / FIX</span><h3>Rework</h3><p>Quick board modifications, SMT and THT solder rework.</p></div>
+      <div class="card ic" id="u4" data-link="u3" data-pair data-match="svc"><span class="ref">U4</span><span class="mono">04 / BRING-UP</span><h3>Bring-up and debug</h3><p>First power-on, basic testing and troubleshooting.</p></div>
     </div>
     <p style="margin-top:24px;color:var(--muted)">More on <a href="/prototype-pcb-assembly/">prototype PCB assembly</a>, <a href="/quick-turn-pcb-assembly/">quick-turn PCB assembly</a>, <a href="/low-volume-pcb-assembly/">low-volume PCB assembly</a> and <a href="/student-teams/">PCB assembly for student teams</a>.</p>
   </div>
@@ -283,20 +285,20 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--blue);outline-offset:
 <section id="capabilities" style="padding-top:0">
   <div class="wrap">
     <div class="head">
-      <div class="label">Capabilities</div>
+      <div class="label" data-tap>Capabilities</div>
       <h2>What we can build</h2>
     </div>
     <dl class="caps">
-      <div class="cap"><dt>Passives</dt><dd><b>0201 and larger</b></dd></div>
-      <div class="cap"><dt>Leaded ICs</dt><dd>SOIC, SSOP, TSSOP, MSOP, QFP/LQFP/TQFP, <b>down to 0.4 mm pitch</b></dd></div>
-      <div class="cap"><dt>Leadless ICs</dt><dd>QFN and DFN, <b>down to 0.5 mm pitch</b>. 0.4 mm with a stencil.</dd></div>
-      <div class="cap"><dt>Discretes</dt><dd>SOT-23, SOT-223, SOT-323, SOT-523, SOT-563, SOD-123, SOD-323, SMA/SMB/SMC, DPAK, D²PAK</dd></div>
-      <div class="cap"><dt>Modules</dt><dd>Castellated modules</dd></div>
-      <div class="cap"><dt>Through-hole</dt><dd>Connectors, headers and mixed SMT/THT boards</dd></div>
+      <div class="cap" data-tap><dt>Passives</dt><dd><b>0201 and larger</b></dd></div>
+      <div class="cap" data-tap><dt>Leaded ICs</dt><dd>SOIC, SSOP, TSSOP, MSOP, QFP/LQFP/TQFP, <b>down to 0.4 mm pitch</b></dd></div>
+      <div class="cap" data-tap><dt>Leadless ICs</dt><dd>QFN and DFN, <b>down to 0.5 mm pitch</b>. 0.4 mm with a stencil.</dd></div>
+      <div class="cap" data-tap><dt>Discretes</dt><dd>SOT-23, SOT-223, SOT-323, SOT-523, SOT-563, SOD-123, SOD-323, SMA/SMB/SMC, DPAK, D²PAK</dd></div>
+      <div class="cap" data-tap><dt>Modules</dt><dd>Castellated modules</dd></div>
+      <div class="cap" data-tap><dt>Through-hole</dt><dd>Connectors, headers and mixed SMT/THT boards</dd></div>
     </dl>
     <div class="notes">
-      <div class="card"><span class="mono">STENCILS</span><h3>Optional</h3><p>We don't need stencils, but they are encouraged for fine-pitch assemblies and faster turnaround.</p></div>
-      <div class="card"><span class="mono">FUTURE</span><h3>Future capabilities</h3><p>BGA and LGA packages, and passives below 0201.</p></div>
+      <div class="card ic" id="u5" data-tap><span class="ref">U5</span><span class="mono">STENCILS</span><h3>Optional</h3><p>We don't need stencils, but they are encouraged for fine-pitch assemblies and faster turnaround.</p></div>
+      <div class="card ic dnp" data-link="u5"><span class="ref">U6 · DNP</span><span class="mono">FUTURE</span><h3>Future capabilities</h3><p>BGA and LGA packages, and passives below 0201.</p></div>
     </div>
   </div>
 </section>
@@ -304,13 +306,13 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--blue);outline-offset:
 <section id="how" style="padding-top:0">
   <div class="wrap">
     <div class="head">
-      <div class="label">Process</div>
+      <div class="label" data-tap>Process</div>
       <h2>How it works</h2>
     </div>
-    <div class="steps">
-      <div class="step"><h3>Send your files</h3><p>Project files and BOM. Supply your own parts or have us order them.</p></div>
-      <div class="step"><h3>We check and quote</h3><p>A free file check plus a clear quote and timeline, usually within a day.</p></div>
-      <div class="step"><h3>We build and deliver</h3><p>Boards assembled, inspected and dropped off to you in LA, or shipped.</p></div>
+    <div class="steps" data-seq>
+      <a class="step ic" id="u7" data-tap href="/quote/"><span class="ref">U7</span><span class="go" aria-hidden="true"></span><span class="mono">01</span><h3>Send your files</h3><p>Project files and BOM. Supply your own parts or have us order them.</p></a>
+      <div class="step ic" id="u8" data-link="u7" data-oneway="D1"><span class="ref">U8</span><span class="mono">02</span><h3>We review and quote</h3><p>A design review and a clear quote and timeline, usually within a day.</p></div>
+      <div class="step ic" data-link="u8" data-oneway="D2" data-led><span class="ref">U9</span><span class="mono">03</span><h3>We build and deliver</h3><p>Boards assembled, inspected and dropped off to you in LA, or shipped.</p></div>
     </div>
   </div>
 </section>
@@ -318,7 +320,7 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--blue);outline-offset:
 <section class="partner" id="partners">
   <div class="wrap">
     <div>
-      <div class="label">Design partner program</div>
+      <div class="label" data-tap>Design partner program</div>
       <h2 style="margin-top:12px">Partnering with a few teams each season</h2>
       <p style="margin-top:16px">We work closely with a small group of student teams and early startups as design partners while we build out the shop. Spots are limited and every application is reviewed.</p>
       <ul>
@@ -336,7 +338,7 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--blue);outline-offset:
 <section>
   <div class="wrap about">
     <div>
-      <div class="label">About</div>
+      <div class="label" data-tap>About</div>
       <h2 style="margin-top:12px">Built by engineers who have shipped flight hardware</h2>
     </div>
     <div>
@@ -351,7 +353,7 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--blue);outline-offset:
   <div class="wrap">
     <div class="contact">
       <div>
-        <div class="label">Contact</div>
+        <div class="label" data-tap>Contact</div>
         <h2 style="margin-top:12px">Have a board to build?</h2>
         <div class="rows">
           <a class="big" href="mailto:anthony@banditcircuits.com">anthony@banditcircuits.com</a>

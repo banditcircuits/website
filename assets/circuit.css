@@ -1,0 +1,91 @@
+/* Circuit layer: traces, signal, IC cards, via transitions.
+   Everything here is decoration on top of readable content; with JS off
+   the cards still render as ICs and nothing is hidden. */
+
+:root{--trace-off:#123444;--silk:#e9eef2}
+
+/* --- overlay that holds the traces and margin parts --- */
+.circuit{position:absolute;top:0;left:0;pointer-events:none;z-index:1;overflow:visible}
+.circuit .base{fill:none;stroke:var(--trace-off);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.circuit .live{fill:none;stroke:var(--blue);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.circuit .halo{fill:none;stroke:var(--blue);stroke-width:11;stroke-linecap:round;stroke-linejoin:round;opacity:.18}
+.circuit .thin{stroke-width:2}
+.circuit .halo.thin{stroke-width:8}
+.circuit .pkt{fill:none;stroke:#f2fcff;stroke-width:4;stroke-linecap:round}
+.circuit .pkt.thin{stroke-width:3}
+.circuit .stream{fill:none;stroke:#dff6ff;stroke-width:2;stroke-dasharray:4 26;stroke-linecap:round;opacity:.85}
+.circuit .head-dot{fill:#f2fcff}
+.circuit .head-dot circle:first-child{fill:var(--blue)}
+.circuit .end{fill:var(--mask);stroke:var(--trace-off);stroke-width:3;transition:stroke .3s}
+.circuit .end.on{stroke:var(--blue)}
+.circuit .sym{fill:var(--mask);stroke:var(--trace-off);stroke-width:2.2;stroke-linejoin:round;transition:stroke .3s}
+.circuit .sym.gnd{fill:none}
+.circuit .sym.on{stroke:var(--blue)}
+.circuit .silk-t{font:500 10px var(--f-mono);fill:var(--silk);opacity:.5;letter-spacing:.06em}
+.circuit .refl{transition:fill .3s,opacity .3s}
+.circuit .refl.on{fill:var(--blue);opacity:1}
+.circuit .bs{fill:none;stroke:var(--silk);stroke-width:1.2;opacity:.42}
+.circuit .lead{fill:var(--tin)}
+.circuit .rb{fill:#15191c;stroke:#2c353c;stroke-width:1}
+.circuit .cb{fill:#a8916a}
+.circuit .ic-b{fill:#101417;stroke:#2c353c;stroke-width:1.2}
+.circuit .tp{fill:var(--mask);stroke:var(--tin);stroke-width:2}
+.circuit .bv{fill:var(--mask);stroke:#1d3a4a;stroke-width:2}
+.circuit .led{fill:var(--blue);opacity:0;transition:opacity .4s;filter:blur(6px)}
+.circuit .led.on{opacity:.75}
+
+/* --- section labels as schematic net labels --- */
+.label{display:block;width:fit-content;padding:3px 10px 3px 16px;background:color-mix(in srgb,var(--blue) 16%,transparent);
+  clip-path:polygon(9px 0,100% 0,100% 100%,9px 100%,0 50%);transition:color .4s,background .4s}
+html.circuit-on main .label[data-tap]:not(.live),html.circuit-on footer .label[data-tap]:not(.live){color:var(--muted);background:color-mix(in srgb,var(--ink) 7%,transparent)}
+
+/* --- cards as leaded ICs (SOIC-style leads on both sides) --- */
+.ic{position:relative;background:#101417;border:1px solid #262f36;border-radius:4px;padding:28px;
+  background-image:radial-gradient(circle at 15px 15px,#3a444b 3px,transparent 3.6px);
+  transition:border-color .4s,box-shadow .4s,transform .15s}
+.ic::before,.ic::after{content:"";position:absolute;top:18px;bottom:18px;width:11px;
+  background:linear-gradient(var(--tin) 0 6px,transparent 6px) 0 0/11px 16px;background-repeat:no-repeat space;opacity:.85}
+.ic::before{left:-12px}
+.ic::after{right:-12px}
+.ic .ref{position:absolute;top:-22px;left:2px;font:500 11px var(--f-mono);letter-spacing:.06em;color:var(--silk);opacity:.55;transition:color .4s,opacity .4s}
+.ic.live{border-color:color-mix(in srgb,var(--blue) 65%,#262f36);box-shadow:0 0 32px -6px color-mix(in srgb,var(--blue) 55%,transparent)}
+.ic.live .ref{color:var(--blue);opacity:1}
+a.ic{text-decoration:none;color:inherit;display:flex;cursor:pointer}
+a.ic:hover{transform:translateY(-2px);border-color:var(--blue)}
+.ic .go{position:absolute;top:12px;right:12px;width:14px;height:14px;border-radius:50%;border:3px solid var(--blue);background:var(--mask)}
+a.ic:hover .go{box-shadow:0 0 12px var(--blue)}
+
+/* unpopulated footprint: future capabilities */
+.ic.dnp{background:transparent;background-image:none;border:1.5px dashed color-mix(in srgb,var(--silk) 38%,transparent)}
+.ic.dnp::before,.ic.dnp::after{opacity:.3}
+.ic.dnp.live{box-shadow:none;border-color:color-mix(in srgb,var(--blue) 55%,transparent)}
+
+/* capability rows read as pins on a connector */
+.cap{position:relative}
+.cap::before{content:"";position:absolute;left:-16px;top:28px;width:9px;height:9px;background:var(--tin);transition:background .4s,box-shadow .4s}
+.cap.live::before{background:var(--blue);box-shadow:0 0 10px var(--blue)}
+
+/* --- via transition between pages ("dropping to another layer") --- */
+.via-layer{position:fixed;inset:0;z-index:100;pointer-events:none;
+  background:
+    radial-gradient(circle at var(--x) var(--y),transparent 0 14px,color-mix(in srgb,var(--blue) 35%,transparent) 15px 17px,transparent 18px),
+    repeating-linear-gradient(45deg,color-mix(in srgb,var(--blue) 7%,transparent) 0 1px,transparent 1px 12px),
+    linear-gradient(color-mix(in srgb,var(--blue) 9%,transparent) 1px,transparent 1px) 0 0/32px 32px,
+    linear-gradient(90deg,color-mix(in srgb,var(--blue) 9%,transparent) 1px,transparent 1px) 0 0/32px 32px,
+    var(--mask);
+  clip-path:circle(0 at var(--x) var(--y));animation:bc-via-open 1.05s cubic-bezier(.65,0,.25,1) .4s forwards}
+.via-layer .via-tag{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:500 13px var(--f-mono);letter-spacing:.14em;
+  text-transform:uppercase;color:var(--blue);opacity:0;animation:bc-fade .35s ease 1.05s forwards}
+.via-layer .via-drill{position:absolute;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;border:4px solid var(--blue);background:var(--mask);box-shadow:0 0 20px var(--blue)}
+.via-ring{position:fixed;z-index:101;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:4px solid var(--blue);
+  background:var(--mask);box-shadow:0 0 18px var(--blue);pointer-events:none;animation:bc-ping .75s ease-out forwards}
+@keyframes bc-via-open{to{clip-path:circle(150vmax at var(--x) var(--y))}}
+@keyframes bc-ping{0%{transform:scale(.2)}35%{transform:scale(1.35)}60%{transform:scale(1)}100%{transform:scale(1);opacity:.0}}
+@keyframes bc-fade{to{opacity:1}}
+/* arriving: the layer closes back into a via */
+html.via-in body::after{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;background:var(--mask);
+  clip-path:circle(150vmax at 50% 40%);animation:bc-via-close .9s cubic-bezier(.6,0,.3,1) .1s forwards}
+@keyframes bc-via-close{to{clip-path:circle(0 at 50% 40%)}}
+
+@media (max-width:720px){.ic::before,.ic::after{width:8px;background-size:8px 16px}.ic::before{left:-9px}.ic::after{right:-9px}}
+@media (prefers-reduced-motion:reduce){.ic,.label,.cap::before{transition:none}a.ic:hover{transform:none}}
