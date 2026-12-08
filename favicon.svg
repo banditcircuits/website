@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" rx="6" fill="#10161b"/>
+  <!-- anvil: one trace outline with 45-degree chamfers, horn ends in a via, feet are SMD pads -->
+  <path d="M5 18H27V20.5L24 23.5V25L26.5 27.5V28.5H10.5V27.5L13 25V23.5L10.5 21H8Z" fill="none" stroke="#2ec4ff" stroke-width="1.8" stroke-linejoin="round"/>
+  <circle cx="4.4" cy="18" r="1.9" fill="#10161b" stroke="#2ec4ff" stroke-width="1.4"/>
+  <rect x="11" y="29.3" width="4" height="1.6" fill="#c9d1d6"/>
+  <rect x="21" y="29.3" width="4" height="1.6" fill="#c9d1d6"/>
+  <!-- hammer: handle is a trace ending in a via, head is a leaded IC -->
+  <path d="M13 11L21.5 2.5" stroke="#2ec4ff" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="22.4" cy="2.6" r="1.9" fill="#10161b" stroke="#2ec4ff" stroke-width="1.4"/>
+  <g transform="translate(13 11) rotate(45)">
+    <g fill="#c9d1d6">
+      <rect x="-4" y="-4.4" width="1.3" height="1.6"/><rect x="-0.65" y="-4.4" width="1.3" height="1.6"/><rect x="2.7" y="-4.4" width="1.3" height="1.6"/>
+      <rect x="-4" y="2.8" width="1.3" height="1.6"/><rect x="-0.65" y="2.8" width="1.3" height="1.6"/><rect x="2.7" y="2.8" width="1.3" height="1.6"/>
+    </g>
+    <rect x="-5.5" y="-2.9" width="11" height="5.8" rx=".8" fill="#0b0f12" stroke="#2ec4ff" stroke-width="1.4"/>
+    <circle cx="-3.6" cy="-1" r=".8" fill="#2ec4ff"/>
+  </g>
+  <!-- spark: signal leaving the strike point -->
+  <path d="M20 14.4l2-2M21.3 16.6h2.6" stroke="#e9f9ff" stroke-width="1.3" stroke-linecap="round"/>
+</svg>
