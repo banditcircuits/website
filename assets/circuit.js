@@ -109,7 +109,7 @@
       svg.style.height = H + 'px';
       svg.innerHTML = '';
       const layer = c => { const g = node('g', c ? { class: c } : {}); svg.append(g); return g; };
-      const g = { defs: layer(), silk: layer('silk'), base: layer(), live: layer(), pkt: layer(), top: layer() };
+      const g = { defs: layer(), silk: layer('silk'), amb: layer(), base: layer(), live: layer(), pkt: layer(), top: layer() };
 
       const cs = getComputedStyle(wrap), wr = wrap.getBoundingClientRect();
       const cl = wr.left + parseFloat(cs.paddingLeft) + scrollX;
@@ -121,7 +121,7 @@
       if (spine && tapInfo.length) buildSpine(tapInfo);
       else tapInfo.forEach(t => addNode({ el: t.el, y: t.a.y - 60 }));
       buildLinks();
-      if (spine) { buildMatch(); buildLed(); buildUart(); buildPinParts(); buildSatellites(tapInfo); fences(); silkscreen(); }
+      if (spine) { buildMatch(); buildLed(); buildUart(); buildPinParts(); buildSatellites(tapInfo); buildPinVias(); silkscreen(); fences(); }
       buildSeq();
 
       // Settle to where the reader already is, without replaying animations.
@@ -315,6 +315,7 @@
       const top = items[0].t - 6, bot = items[items.length - 1].b + 6, g = G.g.top;
       const n = addNode({ parents: [ln], ms: 700, delay: 200 });
       g.append(node('rect', { class: 'ic-b', x: icL, y: top, width: 66, height: bot - top, rx: 2 }));
+      occupy(icL - 10, top - 20, icR + 10, bot + 30);
       g.append(node('circle', { cx: icL + 8, cy: top + 8, r: 2, fill: '#3a444b' }));
       const names = ['TX1', 'RX1', 'TX2', 'RX2'];
       items.forEach((r, i) => {
@@ -338,7 +339,7 @@
     /* ---------- passives on spare IC pins: decoupling caps, pull-ups, ground ---------- */
     function buildPinParts() {
       const ics = [...document.querySelectorAll('.ic')].filter(e => !e.classList.contains('dnp') && G.byEl.get(e));
-      ics.forEach(e => { const r = pageRect(e); if (r) occupy(r.l - 13, r.t - 24, r.r + 13, r.b + 2); });
+      document.querySelectorAll('.ic').forEach(e => { const r = pageRect(e); if (r) occupy(r.l - 13, r.t - 24, r.r + 13, r.b + 2); });
       const num = { C: 40, R: 40 };
       let k = 0;
       for (const e of ics) {
@@ -361,7 +362,7 @@
     function passive(n, x0, y, d, kind, num) {
       const xc = x0 + d * 12, ref = kind + num[kind];
       const lx = d > 0 ? xc + 9 : xc - 9 - ref.length * 6.4;
-      const x1 = Math.min(x0, xc - 11, lx), x2 = Math.max(x0, xc + 11, lx + ref.length * 6.4), y2 = y + 52;
+      const [x1, x2] = outside(x0, d, Math.min(xc - 11, lx), Math.max(xc + 11, lx + ref.length * 6.4)), y2 = y + 52;
       if (x1 < 30 || x2 > G.W - 30 || !isFree(x1, y - 4, x2, y2)) return 0;
       num[kind]++;
       const g = G.g.top, R = kind === 'R';
@@ -377,12 +378,32 @@
       occupy(x1, y - 4, x2, y2);
       return y2;
     }
+    // Clip a part's x-extent to the outside of the IC's own lead row.
+    function outside(x0, d, a, b) { return d > 0 ? [x0 + 2, Math.max(x0 + 2, b)] : [Math.min(x0 - 2, a), x0 - 2]; }
     function gndPin(n, x0, y, d) {
-      const xg = x0 + d * 6, x1 = Math.min(x0, xg - 11), x2 = Math.max(x0, xg + 11);
+      const xg = x0 + d * 6, [x1, x2] = outside(x0, d, xg - 11, xg + 11);
       if (!isFree(x1, y - 3, x2, y + 20)) return;
       trace(`M${x0} ${y} H${xg} V${y + 8}`, n, 'thin');
       gndSym(G.g.top, xg, y + 8);
       occupy(x1, y - 3, x2, y + 20);
+    }
+
+    /* ---------- spare pins: short stub to a via, brightening when the IC is live ---------- */
+    function buildPinVias() {
+      for (const e of document.querySelectorAll('.ic')) {
+        const pn = G.byEl.get(e);
+        if (!pn) continue;
+        const ex = [];
+        for (const d of [1, -1]) pins(e, d).forEach((p, i) => {
+          const L = i % 2 ? 14 : 7, [xa, xb] = outside(p.x, d, p.x + d * (L + 7), p.x + d * (L + 7));
+          if (!isFree(xa, p.y - 5, xb, p.y + 5)) return;
+          const st = node('path', { class: 'amb', d: `M${p.x} ${p.y} H${p.x + d * L}` });
+          const v = node('circle', { class: 'av', cx: p.x + d * (L + 3), cy: p.y, r: 2.8 });
+          G.g.amb.append(st, v); ex.push(st, v);
+          occupy(xa, p.y - 5, xb, p.y + 5);
+        });
+        if (ex.length) addNode({ parents: [pn], extras: ex, ms: 0 });
+      }
     }
 
     /* ---------- parts along the spine that belong to it ---------- */
@@ -394,7 +415,7 @@
       let last = -1e9, k = 0;
       for (const { a } of tapInfo) {
         const y = Math.round(a.y + 34);
-        if (y - last < 130 || !isFree(sx - 70, y - 26, sx - 4, y + 30)) continue;
+        if (y > G.sp.yEnd - 34 || y - last < 130 || !isFree(sx - 70, y - 26, sx - 4, y + 30)) continue;
         last = y;
         const kind = kinds[k++ % kinds.length];
         const n = addNode({ y, ms: 220 });

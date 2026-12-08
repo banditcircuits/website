@@ -31,6 +31,11 @@
 .circuit .ic-b{fill:#101417;stroke:#2c353c;stroke-width:1.2}
 .circuit .tp{fill:var(--mask);stroke:var(--tin);stroke-width:2}
 .circuit .bv{fill:var(--mask);stroke:#1d3a4a;stroke-width:2}
+/* spare-pin stubs and vias: dim until their IC is live */
+.circuit .amb{fill:none;stroke:#113140;stroke-width:1.7;stroke-linecap:round;transition:stroke .5s}
+.circuit .amb.on{stroke:#1d5875}
+.circuit .av{fill:var(--mask);stroke:#1a3d4e;stroke-width:1.6;transition:stroke .5s}
+.circuit .av.on{stroke:#2b7396}
 .circuit .led{fill:var(--blue);opacity:0;transition:opacity .4s;filter:blur(6px)}
 .circuit .led.on{opacity:.75}
 
