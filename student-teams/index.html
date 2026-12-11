@@ -4,24 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PCB Assembly for Student Engineering Teams | Bandit Circuits</title>
-<meta name="description" content="PCB assembly for FSAE, rocketry, drone and robotics teams in LA. 1–10 boards in 1–3 days and a DFA check on every order, to ensure build quality.">
+<meta name="description" content="PCB assembly for FSAE, rocketry, drone and robotics teams in LA. 1–10 boards, typically in 1–3 days, and a DFA check on every order, to ensure build quality.">
 <link rel="canonical" href="https://banditcircuits.com/student-teams/">
 <meta property="og:title" content="PCB Assembly for Student Engineering Teams | Bandit Circuits">
-<meta property="og:description" content="PCB assembly for FSAE, rocketry, drone and robotics teams in LA. 1–10 boards in 1–3 days and a DFA check on every order, to ensure build quality.">
+<meta property="og:description" content="PCB assembly for FSAE, rocketry, drone and robotics teams in LA. 1–10 boards, typically in 1–3 days, and a DFA check on every order, to ensure build quality.">
 <meta property="og:url" content="https://banditcircuits.com/student-teams/">
 <meta property="og:type" content="website">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/circuit.css">
 <script src="/assets/circuit.js"></script>
 <link rel="stylesheet" href="/assets/promo.css">
 <script src="/assets/promo.js"></script>
+<link rel="stylesheet" href="/assets/a11y.css">
+<link rel="stylesheet" href="/assets/legal.css">
+<script src="/assets/a11y.js"></script>
 <script type="application/ld+json">
 [
  {
@@ -30,7 +31,7 @@
   "name": "PCB assembly for student engineering teams",
   "serviceType": "PCB assembly",
   "url": "https://banditcircuits.com/student-teams/",
-  "description": "PCB assembly for FSAE, rocketry, drone and robotics teams in LA. 1–10 boards in 1–3 days and a DFA check on every order, to ensure build quality.",
+  "description": "PCB assembly for FSAE, rocketry, drone and robotics teams in LA. 1–10 boards, typically in 1–3 days, and a DFA check on every order, to ensure build quality.",
   "provider": {
    "@type": "ProfessionalService",
    "name": "Bandit Circuits",
@@ -124,6 +125,7 @@
 </script>
 </head>
 <body>
+<a class="skip" href="#content">Skip to content</a>
 
 <div class="promo" role="region" aria-label="Holiday offer">
   <p><span class="label">Holiday offer:</span> 50% off assembly on orders placed by Jan 31; components billed at cost <a href="/quote/" data-layer="Get a quote"><span aria-hidden="true">→</span> Get a quote</a></p>
@@ -137,8 +139,8 @@
     </a>
     <div class="links">
       <div class="dd">
-        <button class="dd-btn" aria-haspopup="true">Services <span aria-hidden="true">▾</span></button>
-        <div class="dd-menu">
+        <button class="dd-btn" type="button" aria-expanded="false" aria-controls="services-menu">Services <span aria-hidden="true">▾</span></button>
+        <div class="dd-menu" id="services-menu">
           <a href="/prototype-pcb-assembly/">Prototype PCB assembly</a>
           <a href="/quick-turn-pcb-assembly/">Quick-turn PCB assembly</a>
           <a href="/low-volume-pcb-assembly/">Low-volume PCB assembly</a>
@@ -153,11 +155,11 @@
   </div>
 </nav>
 
-<header class="page-hero">
+<header class="page-hero" id="content" tabindex="-1">
   <div class="wrap">
     <div class="crumbs"><a href="/">Home</a> / Student teams</div>
     <h1>PCB assembly for student engineering teams</h1>
-    <p class="lead">FSAE, rocketry, drone, robotics and satellite teams need working boards before competition deadlines. We assemble small runs in 1–3 days and check every design before we build.</p>
+    <p class="lead">FSAE, rocketry, drone, robotics and satellite teams need working boards before competition deadlines. We typically assemble small runs in 1–3 days and check every design before we build.</p>
     <p class="offer-note"><strong>Holiday offer:</strong> 50% off assembly on paid builds ordered by January 31, 2027, with components billed at cost.</p>
     <div class="cta">
       <a class="btn primary" href="/quote/">Get a quote</a>
@@ -266,7 +268,7 @@
     </div>
     <div class="related">
       <a href="/prototype-pcb-assembly/"><h3>Prototype PCB assembly</h3><p>1–10 boards for first builds and design iterations.</p></a>
-      <a href="/quick-turn-pcb-assembly/"><h3>Quick-turn PCB assembly</h3><p>Assembled boards in 1–3 days when the schedule is tight.</p></a>
+      <a href="/quick-turn-pcb-assembly/"><h3>Quick-turn PCB assembly</h3><p>Assembled boards, typically in 1–3 days, when the schedule is tight.</p></a>
       <a href="/low-volume-pcb-assembly/"><h3>Low-volume PCB assembly</h3><p>Small runs without minimums or setup-heavy quotes.</p></a>
     </div>
   </div>
@@ -288,7 +290,8 @@
       </div>
       <a class="btn primary" href="/quote/">Get a quote</a>
     </div>
-    <div class="fine"><span>© 2026 Bandit Circuits</span><span class="mono">Made in LA</span></div>
+    <div class="fine"><span>© 2026 Bandit Circuits</span><span><a href="/quote/">Get a quote</a> · <a href="/prototype-pcb-assembly/">Prototype</a> · <a href="/quick-turn-pcb-assembly/">Quick-turn</a> · <a href="/low-volume-pcb-assembly/">Low-volume</a> · <a href="/student-teams/">Student teams</a></span><span class="mono">Made in LA</span></div>
+    <div class="fine legal-row"><span>Bandit Circuits is operated by [Legal entity name] · [Mailing address] · <a href="mailto:anthony@banditcircuits.com">anthony@banditcircuits.com</a></span><span><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/refunds/">Refunds</a> · <a href="/cookies/">Cookies</a></span></div>
   </div>
 </footer>
 

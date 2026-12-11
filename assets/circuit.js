@@ -469,7 +469,7 @@
       const items = [
         { w: 24, h: 24, draw: (x, y) => `<circle cx="${x + 12}" cy="${y + 12}" r="3.6" fill="var(--tin)"/><circle class="bs" cx="${x + 12}" cy="${y + 12}" r="10"/>` },
         vtext('BANDIT CIRCUITS'), vtext('BC-PCB-001 REV A'), vtext('MADE IN LOS ANGELES'), vtext('ASSEMBLED + INSPECTED BY HAND'),
-        vtext('L1 TOP · 1 OZ CU · ENIG'), vtext('94V-0  RoHS'),
+        vtext('L1 TOP · 1 OZ CU · ENIG'),
         { w: 46, h: 18, draw: (x, y) => `<rect class="bs" x="${x}" y="${y}" width="46" height="18"/><text class="silk-t" x="${x + 7}" y="${y + 12.5}">REV A</text>` },
         { w: 52, h: 30, draw: (x, y) => `<text class="silk-t" x="${x}" y="${y + 9}">YYWW</text><rect class="bs" x="${x}" y="${y + 13}" width="52" height="17"/><text class="silk-t" x="${x + 12}" y="${y + 25}">2649</text>` },
         { w: 16, h: 16, draw: (x, y) => `<path class="bs" d="M${x} ${y + 16} V${y} H${x + 16}"/>` },

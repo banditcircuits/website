@@ -1,0 +1,30 @@
+/* Accessibility fixes (WCAG 2.1 AA). Loaded on every page after the page's own styles.
+   Nothing here changes how the site looks until someone uses a keyboard or asks for reduced motion,
+   except the quote bar border (1.4.11 non-text contrast). */
+
+/* skip link: off-screen until focused (2.4.1) */
+.skip{position:absolute;left:12px;top:-60px;z-index:200;padding:10px 16px;border-radius:6px;background:var(--blue);color:var(--on-blue);font-weight:600;text-decoration:none}
+.skip:focus{top:12px}
+[tabindex="-1"]:focus{outline:none}
+
+/* visible focus on every control, not only links and .btn (2.4.7) */
+button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.qbar label:focus-within{outline:2px solid var(--blue);outline-offset:-3px}
+.qbar input:focus-visible,.qbar select:focus-visible{outline:none}
+.qbar button:focus-visible{outline:2px solid var(--on-blue);outline-offset:-6px}
+
+/* quote bar boundaries at 3:1 against the page and the bar (1.4.11) */
+.qbar{border-color:#5a656c}
+.qbar label{border-color:#5a656c}
+
+/* Services menu as a disclosure button (1.4.13, 4.1.2). Without JS the
+   original hover/focus behaviour in site.css still applies. */
+.dd.dd-js .dd-menu{display:none}
+.dd.dd-js.open .dd-menu,.dd.dd-js:not(.dismissed):hover .dd-menu{display:block}
+
+/* reduced motion for the parts circuit.js doesn't handle (2.3.3) */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .btn{transition:none}
+  .btn:hover{transform:none}
+}

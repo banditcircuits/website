@@ -1,0 +1,26 @@
+/* Footer legal row, quote-form consent line, and the legal pages (/privacy/, /terms/, /refunds/, /cookies/). */
+
+/* second footer row: entity, address, contact, policy links */
+.fine.legal-row{border-top:0;padding-top:0}
+
+/* /quote/: consent line above the Tally embed */
+.form-consent{margin:0 0 12px;max-width:none;color:var(--muted);font-size:14px}
+.form-consent a{color:var(--ink)}
+
+/* legal page body */
+.legal{max-width:72ch}
+.legal-meta{font-family:var(--f-mono);font-size:13px;letter-spacing:.04em;color:var(--muted);margin-top:16px}
+.legal h2{font-size:clamp(22px,2.6vw,28px);margin:48px 0 12px;scroll-margin-top:84px}
+.legal > h2:first-child{margin-top:0}
+.legal h3{font-size:18px;margin:24px 0 8px}
+.legal p,.legal li,.legal td{color:var(--muted)}
+.legal p+p{margin-top:14px}
+.legal ul{margin:12px 0 0;padding-left:20px;display:grid;gap:8px}
+.legal ul + p{margin-top:14px}
+.legal strong{color:var(--ink);font-weight:600}
+.legal a{color:var(--blue)}
+.legal table{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px}
+.legal th,.legal td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+.legal th{font-family:var(--f-mono);font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.legal code{font-family:var(--f-mono);font-size:13px;color:var(--ink)}
+@media (max-width:720px){.legal table,.legal tbody,.legal tr,.legal td{display:block}.legal thead{display:none}.legal td{border:0;padding:4px 0}.legal td[data-label]::before{content:attr(data-label) ": ";color:var(--ink);font-weight:600}.legal tr{border-bottom:1px solid var(--line);padding:10px 0}}

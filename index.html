@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bandit Circuits | Quick-turn PCB assembly in Los Angeles</title>
-<meta name="description" content="Quick-turn prototype PCB assembly in Los Angeles. 1–10 boards in 1–3 days, a DFA check on every order to ensure build quality, and a quote within a day.">
+<meta name="description" content="Quick-turn prototype PCB assembly in Los Angeles. 1–10 boards, typically in 1–3 days, a DFA check on every order to ensure build quality, and a quote within a day.">
 <link rel="canonical" href="https://banditcircuits.com/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Bandit Circuits","alternateName":"Bandit Circuits PCB Assembly","url":"https://banditcircuits.com/"}</script>
 <script type="application/ld+json">
@@ -14,9 +14,7 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
 <style>
 /* Black solder mask, electric-blue signal. */
 :root{
@@ -158,8 +156,12 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--blue);outline-offset:
 <script src="/assets/circuit.js"></script>
 <link rel="stylesheet" href="/assets/promo.css">
 <script src="/assets/promo.js"></script>
+<link rel="stylesheet" href="/assets/a11y.css">
+<link rel="stylesheet" href="/assets/legal.css">
+<script src="/assets/a11y.js"></script>
 </head>
 <body>
+<a class="skip" href="#top">Skip to content</a>
 
 <div class="promo" role="region" aria-label="Holiday offer">
   <p><span class="label">Holiday offer:</span> 50% off assembly on orders placed by Jan 31; components billed at cost <a href="/quote/" data-layer="Get a quote"><span aria-hidden="true">→</span> Get a quote</a></p>
@@ -173,8 +175,8 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--blue);outline-offset:
     </a>
     <div class="links">
       <div class="dd">
-        <button class="dd-btn" aria-haspopup="true">Services <span aria-hidden="true">▾</span></button>
-        <div class="dd-menu">
+        <button class="dd-btn" type="button" aria-expanded="false" aria-controls="services-menu">Services <span aria-hidden="true">▾</span></button>
+        <div class="dd-menu" id="services-menu">
           <a href="/prototype-pcb-assembly/">Prototype PCB assembly</a>
           <a href="/quick-turn-pcb-assembly/">Quick-turn PCB assembly</a>
           <a href="/low-volume-pcb-assembly/">Low-volume PCB assembly</a>
@@ -189,7 +191,7 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--blue);outline-offset:
   </div>
 </nav>
 
-<header class="hero" id="top">
+<header class="hero" id="top" tabindex="-1">
   <div class="wrap">
     <div>
       <div class="label">PCB assembly · Los Angeles</div>
@@ -272,10 +274,10 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--blue);outline-offset:
       <p>Built for teams that need quality assembly, but can't wait.</p>
     </div>
     <div class="grid">
-      <a class="card ic" id="u1" data-tap href="/prototype-pcb-assembly/"><span class="ref">U1</span><span class="go" aria-hidden="true"></span><span class="mono">01 / BUILD</span><h3>Prototype assembly</h3><p>Small batch runs of single/double-sided boards, assembled and inspected by hand.</p></a>
-      <div class="card ic" id="u2" data-link="u1" data-pair data-match="svc"><span class="ref">U2</span><span class="mono">02 / REVIEW</span><h3>Design for manufacturing</h3><p>We check your BOM and design files before building, and flag assembly problems early.</p></div>
-      <div class="card ic" id="u3" data-tap><span class="ref">U3</span><span class="mono">03 / FIX</span><h3>Rework</h3><p>Quick board modifications, SMT and THT solder rework.</p></div>
-      <div class="card ic" id="u4" data-link="u3" data-pair data-match="svc"><span class="ref">U4</span><span class="mono">04 / BRING-UP</span><h3>Bring-up and debug</h3><p>First power-on, basic testing and troubleshooting.</p></div>
+      <a class="card ic" id="u1" data-tap href="/prototype-pcb-assembly/"><span class="ref" aria-hidden="true">U1</span><span class="go" aria-hidden="true"></span><span class="mono">01 / BUILD</span><h3>Prototype assembly</h3><p>Small batch runs of single/double-sided boards, assembled and inspected by hand.</p></a>
+      <div class="card ic" id="u2" data-link="u1" data-pair data-match="svc"><span class="ref" aria-hidden="true">U2</span><span class="mono">02 / REVIEW</span><h3>Design for manufacturing</h3><p>We check your BOM and design files before building, and flag assembly problems early.</p></div>
+      <div class="card ic" id="u3" data-tap><span class="ref" aria-hidden="true">U3</span><span class="mono">03 / FIX</span><h3>Rework</h3><p>Quick board modifications, SMT and THT solder rework.</p></div>
+      <div class="card ic" id="u4" data-link="u3" data-pair data-match="svc"><span class="ref" aria-hidden="true">U4</span><span class="mono">04 / BRING-UP</span><h3>Bring-up and debug</h3><p>First power-on, basic testing and troubleshooting.</p></div>
     </div>
     <p style="margin-top:24px;color:var(--muted)">More on <a href="/prototype-pcb-assembly/">prototype PCB assembly</a>, <a href="/quick-turn-pcb-assembly/">quick-turn PCB assembly</a>, <a href="/low-volume-pcb-assembly/">low-volume PCB assembly</a> and <a href="/student-teams/">PCB assembly for student teams</a>.</p>
   </div>
@@ -296,8 +298,8 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--blue);outline-offset:
       <div class="cap" data-tap><dt>Through-hole</dt><dd>Connectors, headers and mixed SMT/THT boards</dd></div>
     </dl>
     <div class="notes">
-      <div class="card ic" id="u5" data-tap><span class="ref">U5</span><span class="mono">STENCILS</span><h3>Optional</h3><p>We don't need stencils, but they are encouraged for fine-pitch assemblies and faster turnaround.</p></div>
-      <div class="card ic dnp" data-link="u5"><span class="ref">U6 · DNP</span><span class="mono">FUTURE</span><h3>Future capabilities</h3><p>BGA and LGA packages, and passives below 0201.</p></div>
+      <div class="card ic" id="u5" data-tap><span class="ref" aria-hidden="true">U5</span><span class="mono">STENCILS</span><h3>Optional</h3><p>We don't need stencils, but they are encouraged for fine-pitch assemblies and faster turnaround.</p></div>
+      <div class="card ic dnp" data-link="u5"><span class="ref" aria-hidden="true">U6 · DNP</span><span class="mono">FUTURE</span><h3>Future capabilities</h3><p>BGA and LGA packages, and passives below 0201.</p></div>
     </div>
   </div>
 </section>
@@ -309,9 +311,9 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--blue);outline-offset:
       <h2>How it works</h2>
     </div>
     <div class="steps" data-seq>
-      <a class="step ic" id="u7" data-tap href="/quote/"><span class="ref">U7</span><span class="go" aria-hidden="true"></span><span class="mono">01</span><h3>Send your files</h3><p>Project files and BOM. Supply your own parts or have us order them.</p></a>
-      <div class="step ic" id="u8" data-link="u7" data-oneway="D1"><span class="ref">U8</span><span class="mono">02</span><h3>We review and quote</h3><p>A DFA check on every order, to ensure build quality, plus a clear quote and timeline, usually within a day.</p></div>
-      <div class="step ic" data-link="u8" data-oneway="D2" data-led><span class="ref">U9</span><span class="mono">03</span><h3>We build and deliver</h3><p>Boards assembled, inspected and dropped off to you in LA, or shipped.</p></div>
+      <a class="step ic" id="u7" data-tap href="/quote/"><span class="ref" aria-hidden="true">U7</span><span class="go" aria-hidden="true"></span><span class="mono">01</span><h3>Send your files</h3><p>Project files and BOM. Supply your own parts or have us order them.</p></a>
+      <div class="step ic" id="u8" data-link="u7" data-oneway="D1"><span class="ref" aria-hidden="true">U8</span><span class="mono">02</span><h3>We review and quote</h3><p>A DFA check on every order, to ensure build quality, plus a clear quote and timeline, usually within a day.</p></div>
+      <div class="step ic" data-link="u8" data-oneway="D2" data-led><span class="ref" aria-hidden="true">U9</span><span class="mono">03</span><h3>We build and deliver</h3><p>Boards assembled, inspected and dropped off to you in LA, or shipped.</p></div>
     </div>
   </div>
 </section>
@@ -323,7 +325,7 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--blue);outline-offset:
       <h2 style="margin-top:12px">Built by engineers who have shipped flight hardware</h2>
     </div>
     <div>
-      <p>Bandit Circuits was started by Trevor Lane and Anthony-Lee Sánchez, engineers on the avionics team at Icarus, a high-altitude drone company in El Segundo. We've lived the problem: waiting weeks for a handful of boards slows down everything a hardware team does.</p>
+      <p>Bandit Circuits was started by Trevor Lane and Anthony-Lee Sánchez, avionics engineers at a YC-backed drone startup in El Segundo. We've lived the problem: waiting weeks for a handful of boards slows down everything a hardware team does.</p>
       <p>We're starting with fast, prototype PCB assembly for LA teams, and building toward an automated electronics factory in the US.</p>
     </div>
   </div>
@@ -346,6 +348,7 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--blue);outline-offset:
       <a class="btn primary" href="/quote/">Get a quote</a>
     </div>
     <div class="fine"><span>© 2026 Bandit Circuits</span><span><a href="/quote/">Get a quote</a> · <a href="/prototype-pcb-assembly/">Prototype</a> · <a href="/quick-turn-pcb-assembly/">Quick-turn</a> · <a href="/low-volume-pcb-assembly/">Low-volume</a> · <a href="/student-teams/">Student teams</a></span><span class="mono">Made in LA</span></div>
+    <div class="fine legal-row"><span>Bandit Circuits is operated by [Legal entity name] · [Mailing address] · <a href="mailto:anthony@banditcircuits.com">anthony@banditcircuits.com</a></span><span><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/refunds/">Refunds</a> · <a href="/cookies/">Cookies</a></span></div>
   </div>
 </footer>
 
