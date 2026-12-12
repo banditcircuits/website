@@ -317,7 +317,7 @@
       g.append(node('rect', { class: 'ic-b', x: icL, y: top, width: 66, height: bot - top, rx: 2 }));
       occupy(icL - 10, top - 20, icR + 10, bot + 30);
       g.append(node('circle', { cx: icL + 8, cy: top + 8, r: 2, fill: '#3a444b' }));
-      const names = ['TX1', 'RX1', 'TX2', 'RX2'];
+      const names = ['TX1', 'RX1', 'TX2', 'RX2', 'TX3', 'RX3'];
       items.forEach((r, i) => {
         const y = r.t + r.h / 2, d = `M${xs} ${y} H${icL - 8}`;
         trace(d, n, 'thin'); pkt(d, n, { rev: i % 2 === 1, cls: 'thin' });
