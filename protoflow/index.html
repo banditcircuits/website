@@ -33,6 +33,19 @@
 .pf-docs table{border-collapse:collapse;width:100%;margin:12px 0 20px}
 .pf-docs th,.pf-docs td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 [hidden]{display:none!important}
+.of{display:grid;gap:20px;padding:16px 0}
+.of label,.of legend{font-weight:600;display:block;margin-bottom:6px}
+.of .hint{color:var(--muted);font-size:14px;margin:0 0 8px}
+.of input[type=text],.of input[type=email],.of input[type=tel],.of input[type=number],.of input[type=date],.of textarea{width:100%;box-sizing:border-box;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:#fff}
+.of textarea{min-height:110px}
+.of fieldset{border:0;padding:0;margin:0}
+.of .opt{display:flex;gap:8px;align-items:center;font-weight:400;margin:4px 0}
+.of .req{color:var(--muted);font-weight:400}
+.of .trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.of .err{color:#b42318;font-weight:600}
+.of button[disabled]{opacity:.6;cursor:wait}
+.of-done{padding:24px 0}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -82,7 +95,49 @@
         <p class="offer-note"><strong>Holiday offer:</strong> 50% off assembly on orders placed by January 31, 2027. Components are billed at cost. Pricing depends on board complexity, so we'll confirm your price in your quote.</p>
         <p class="form-consent">By submitting, you agree to our <a href="/terms/">Terms</a> and <a href="/privacy/">Privacy Policy</a>.</p>
         <div class="quote-form">
-        <iframe id="tally" data-tally-src="https://tally.so/embed/EqXB14?alignLeft=1&hideTitle=1&dynamicHeight=1" loading="lazy" width="100%" height="900" frameborder="0" marginheight="0" marginwidth="0" title="Get a quote"></iframe>
+        <form id="order-form" class="of" data-endpoint="https://website.anthony-0a1.workers.dev" novalidate>
+          <div class="trap" aria-hidden="true"><label for="of-website">Leave this empty</label><input id="of-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+          <input type="hidden" name="source"><input type="hidden" name="pf_ref"><input type="hidden" name="design"><input type="hidden" name="files_url"><input type="hidden" name="layers"><input type="hidden" name="board_w"><input type="hidden" name="board_h">
+          <p class="hint">Send us your board and we'll reply with a quote and timeline, usually within a day. Every order includes a DFA check, to ensure build quality.</p>
+          <div><label for="of-name">Name</label><input id="of-name" name="name" type="text" placeholder="Jane Doe" autocomplete="name" required></div>
+          <div><label for="of-email">Email</label><input id="of-email" name="email" type="email" placeholder="jane@company.com" autocomplete="email" required></div>
+          <div><label for="of-company">Company, lab or team <span class="req">(optional)</span></label><input id="of-company" name="company" type="text" placeholder="Acme Robotics" autocomplete="organization"></div>
+          <div><label for="of-phone">Phone <span class="req">(optional)</span></label><input id="of-phone" name="phone" type="tel" autocomplete="tel"></div>
+          <div id="of-upload"><label for="of-files">Design files</label><p class="hint">Upload your project (KiCad, Altium or a zip of Gerbers), your BOM, and a pick-and-place file if you have one. No need to convert anything first. Up to 10 files, 50 MB in total.</p><input id="of-files" name="files" type="file" multiple></div>
+          <p id="of-pf-files" class="hint" hidden><strong>Design files:</strong> received from ProtoFlow, so there's nothing to upload.</p>
+          <div><label for="of-qty">How many boards?</label><input id="of-qty" name="qty" type="number" min="1" step="1" placeholder="5"></div>
+          <fieldset><legend>Board type</legend>
+            <label class="opt"><input type="radio" name="sides" value="Single-sided"> Single-sided</label>
+            <label class="opt"><input type="radio" name="sides" value="Double-sided"> Double-sided</label>
+            <label class="opt"><input type="radio" name="sides" value="Not sure"> Not sure</label></fieldset>
+          <fieldset><legend>Turnaround</legend>
+            <label class="opt"><input type="radio" name="speed" value="Fastest (1–3 days)"> Fastest (1–3 days)</label>
+            <label class="opt"><input type="radio" name="speed" value="Within a week"> Within a week</label>
+            <label class="opt"><input type="radio" name="speed" value="Flexible"> Flexible</label></fieldset>
+          <div><label for="of-needby">Need-by date <span class="req">(optional)</span></label><input id="of-needby" name="need_by" type="date"></div>
+          <fieldset><legend>Parts</legend>
+            <label class="opt"><input type="radio" name="parts" value="Please source the parts from my BOM"> Please source the parts from my BOM</label>
+            <label class="opt"><input type="radio" name="parts" value="I'll supply the parts"> I'll supply the parts</label>
+            <label class="opt"><input type="radio" name="parts" value="A mix of both"> A mix of both</label></fieldset>
+          <fieldset><legend>Design review</legend>
+            <p class="hint">Every order gets a DFA check (footprints, missing parts, polarity), to ensure build quality. A full design review adds schematic and layout feedback from our engineers, and is priced in your quote.</p>
+            <label class="opt"><input type="radio" name="review" value="DFA check only (included)" checked> DFA check only (included)</label>
+            <label class="opt"><input type="radio" name="review" value="Add a full design review (paid add-on)"> Add a full design review (paid add-on)</label></fieldset>
+          <fieldset><legend>Delivery</legend>
+            <label class="opt"><input type="radio" name="delivery" value="Local pickup (if you're nearby)"> Local pickup (if you're nearby)</label>
+            <label class="opt"><input type="radio" name="delivery" value="Ship to me"> Ship to me</label></fieldset>
+          <div><label for="of-notes">Anything else we should know? <span class="req">(optional)</span></label><textarea id="of-notes" name="notes" placeholder="Special requirements, test points, deadlines, questions..."></textarea></div>
+          <p id="of-error" class="err" role="alert" hidden></p>
+          <div><button class="btn primary" type="submit">Request quote</button></div>
+        </form>
+        <div id="order-done" class="of-done" hidden tabindex="-1">
+          <h2>Thanks, your request is in.</h2>
+          <p>Here's what happens next:</p>
+          <ol><li>We review your files and email you a quote and timeline, usually within a day.</li>
+          <li>If it looks good, reply to approve and we'll send an invoice. Pay by card or bank transfer from the link in the email, with no account needed. Paying through your school? Send us your PO number and we'll put it on the invoice.</li>
+          <li>We order parts and build your boards.</li></ol>
+          <p>Your reference is <strong id="order-id"></strong>. Questions? Email <a href="mailto:anthony@banditcircuits.com">anthony@banditcircuits.com</a>.</p>
+        </div>
         </div>
       </div>
       <div id="pf-docs" class="pf-docs">
@@ -138,7 +193,7 @@
   </div>
 </footer>
 <script>
-// ProtoFlow handoff: read the order from the link, show a summary, and pass it to the quote form
+// ProtoFlow handoff: read the order from the link and show a summary above the quote form
 (function(){
   var p = new URLSearchParams(window.location.search);
   function clean(v, max){ v = (v || '').replace(/[\u0000-\u001f\u007f]/g, '').trim(); return v.length > max ? '' : v; }
@@ -176,20 +231,9 @@
   row('Size', (w && h) ? (w + ' × ' + h + ' mm') : '');
   row('Design files', files ? 'Received from ProtoFlow' : 'Not included, so please upload them in the form', files || '');
 
-  var q = new URLSearchParams();
-  q.set('source', 'protoflow');
-  if (ref) q.set('pf_ref', ref);
-  if (design) q.set('design', design);
-  if (files) q.set('files_url', files);
-  if (qty) q.set('qty', qty);
-  if (layers) q.set('layers', layers);
-  if (sides) q.set('sides', sides);
-  if (w) q.set('board_w', w);
-  if (h) q.set('board_h', h);
-  var f = document.getElementById('tally');
-  f.src = f.getAttribute('data-tally-src') + '&' + q.toString().replace(/\+/g, '%20');
+  // The form itself is filled in from the same link by /assets/order-form.js
 })();
 </script>
-<script async src="https://tally.so/widgets/embed.js"></script>
+<script src="/assets/order-form.js"></script>
 </body>
 </html>
