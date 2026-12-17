@@ -116,20 +116,25 @@ export default {
     // The result goes in email.json next to the order, so a failed email can be spotted in R2.
     const to = notifyList(env);
     if (env.MAIL && to.length && env.NOTIFY_FROM) {
+      // One email per address, so an address that isn't verified yet doesn't stop the others.
+      const message = {
+        from: { email: env.NOTIFY_FROM, name: 'Bandit Circuits orders' },
+        replyTo: order.email,
+        subject: `New quote request ${id}: ${order.name}${order.source === 'protoflow' ? ' (ProtoFlow)' : ''}`,
+        text: emailText(order),
+      };
       ctx.waitUntil(
-        env.MAIL.send({
-          from: { email: env.NOTIFY_FROM, name: 'Bandit Circuits orders' },
-          to,
-          replyTo: order.email,
-          subject: `New quote request ${id}: ${order.name}${order.source === 'protoflow' ? ' (ProtoFlow)' : ''}`,
-          text: emailText(order),
-        })
-          .then((r) => ({ ok: true, to, messageId: r && r.messageId }))
-          .catch((e) => {
-            console.error('order email failed', e && e.code, e && e.message);
-            return { ok: false, to, code: (e && e.code) || 'UNKNOWN', message: String((e && e.message) || e).slice(0, 300) };
-          })
-          .then((result) => env.ORDERS.put(prefix + 'email.json', JSON.stringify(result, null, 2), {
+        Promise.all(
+          to.map((addr) =>
+            env.MAIL.send({ ...message, to: addr })
+              .then((r) => ({ to: addr, ok: true, messageId: r && r.messageId }))
+              .catch((e) => {
+                console.error('order email failed', addr, e && e.code, e && e.message);
+                return { to: addr, ok: false, code: (e && e.code) || 'UNKNOWN', message: String((e && e.message) || e).slice(0, 300) };
+              })
+          )
+        )
+          .then((sent) => env.ORDERS.put(prefix + 'email.json', JSON.stringify({ ok: sent.every((x) => x.ok), sent }, null, 2), {
             httpMetadata: { contentType: 'application/json' },
           }))
           .catch(() => {})
