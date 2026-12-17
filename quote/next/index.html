@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get a quote (preview) | Bandit Circuits</title>
+<meta name="description" content="Upload your design files and get a PCB assembly quote from Bandit Circuits, usually within a day. 1–10 boards, typically in 1–3 days, shipped anywhere in the US.">
+<link rel="canonical" href="https://banditcircuits.com/quote/">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/circuit.css">
+<script src="/assets/circuit.js"></script>
+<link rel="stylesheet" href="/assets/promo.css">
+<script src="/assets/promo.js"></script>
+<link rel="stylesheet" href="/assets/a11y.css">
+<link rel="stylesheet" href="/assets/legal.css">
+<script src="/assets/a11y.js"></script>
+<link rel="stylesheet" href="/assets/quote-next.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="promo" role="region" aria-label="Holiday offer">
+  <p><span class="label">Holiday offer:</span> 50% off assembly on orders placed by Jan 31; components billed at cost <a href="/quote/" data-layer="Get a quote"><span aria-hidden="true">→</span> Get a quote</a></p>
+  <button class="promo-close" type="button" aria-label="Dismiss holiday offer">×</button>
+</div>
+<nav>
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Bandit Circuits home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#10161b"/><path d="M5 18H27V20.5L24 23.5V25L26.5 27.5V28.5H10.5V27.5L13 25V23.5L10.5 21H8Z" fill="none" stroke="#2ec4ff" stroke-width="1.8" stroke-linejoin="round"/><circle cx="4.4" cy="18" r="1.9" fill="#10161b" stroke="#2ec4ff" stroke-width="1.4"/><rect x="11" y="29.3" width="4" height="1.6" fill="#c9d1d6"/><rect x="21" y="29.3" width="4" height="1.6" fill="#c9d1d6"/><path d="M13 11L21.5 2.5" stroke="#2ec4ff" stroke-width="1.8" stroke-linecap="round"/><circle cx="22.4" cy="2.6" r="1.9" fill="#10161b" stroke="#2ec4ff" stroke-width="1.4"/><g transform="translate(13 11) rotate(45)"><g fill="#c9d1d6"><rect x="-4" y="-4.4" width="1.3" height="1.6"/><rect x="-0.65" y="-4.4" width="1.3" height="1.6"/><rect x="2.7" y="-4.4" width="1.3" height="1.6"/><rect x="-4" y="2.8" width="1.3" height="1.6"/><rect x="-0.65" y="2.8" width="1.3" height="1.6"/><rect x="2.7" y="2.8" width="1.3" height="1.6"/></g><rect x="-5.5" y="-2.9" width="11" height="5.8" rx=".8" fill="#0b0f12" stroke="#2ec4ff" stroke-width="1.4"/><circle cx="-3.6" cy="-1" r=".8" fill="#2ec4ff"/></g><path d="M20 14.4l2-2M21.3 16.6h2.6" stroke="#e9f9ff" stroke-width="1.3" stroke-linecap="round"/></svg>
+      Bandit Circuits
+    </a>
+    <div class="links">
+      <div class="dd">
+        <button class="dd-btn" type="button" aria-expanded="false" aria-controls="services-menu">Services <span aria-hidden="true">▾</span></button>
+        <div class="dd-menu" id="services-menu">
+          <a href="/prototype-pcb-assembly/">Prototype PCB assembly</a>
+          <a href="/quick-turn-pcb-assembly/">Quick-turn PCB assembly</a>
+          <a href="/low-volume-pcb-assembly/">Low-volume PCB assembly</a>
+          <a href="/#services">Rework and bring-up</a>
+        </div>
+      </div>
+      <a href="/#capabilities">Capabilities</a>
+      <a href="/#how">How it works</a>
+      <a href="/student-teams/">Student teams</a>
+      <a class="btn primary" href="/quote/">Get a quote</a>
+    </div>
+  </div>
+</nav>
+<header class="page-hero" id="content" tabindex="-1">
+  <div class="wrap">
+    <div class="crumbs"><a href="/">Home</a> / Get a quote</div>
+    <h1>Get a quote</h1>
+    <p class="lead">Choose your board options, drop in your files, and we'll email a quote and timeline, usually within a day.</p>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+  <div class="iq" id="iq">
+    <form id="order-form" class="iq-main" data-endpoint="https://website.anthony-0a1.workers.dev" novalidate>
+      <div class="trap" aria-hidden="true"><label for="of-website">Leave this empty</label><input id="of-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+      <input type="hidden" name="source"><input type="hidden" name="pf_ref"><input type="hidden" name="design"><input type="hidden" name="files_url">
+
+      <section class="iq-sec" aria-labelledby="s-files">
+        <h2 id="s-files">01 · Design files</h2>
+        <div id="of-upload">
+          <div class="drop" id="of-drop">
+            <input id="of-files" name="files" type="file" multiple aria-describedby="of-files-hint">
+            <strong>Drop your files here</strong>
+            <p id="of-files-hint">KiCad or Altium project, or a zip of Gerbers, plus your BOM and a pick-and-place file if you have one. Up to 10 files, 50 MB in total. No need to convert anything first.</p>
+            <span class="btn drop-btn" aria-hidden="true">Choose files</span>
+          </div>
+          <ul class="files" id="of-file-list" hidden></ul>
+        </div>
+        <p id="of-pf-files" class="pf-note" hidden><strong>Design files received from ProtoFlow,</strong> so there's nothing to upload.</p>
+      </section>
+
+      <section class="iq-sec" aria-labelledby="s-board">
+        <h2 id="s-board">02 · Board</h2>
+        <div class="iq-row">
+          <label class="k" for="of-qty">Boards <small>How many to assemble</small></label>
+          <div>
+            <div class="chips" role="radiogroup" aria-label="Quick pick">
+              <label class="chip"><input type="radio" name="qty_pick" value="1"><span>1</span></label>
+              <label class="chip"><input type="radio" name="qty_pick" value="2"><span>2</span></label>
+              <label class="chip"><input type="radio" name="qty_pick" value="3"><span>3</span></label>
+              <label class="chip"><input type="radio" name="qty_pick" value="5"><span>5</span></label>
+              <label class="chip"><input type="radio" name="qty_pick" value="10"><span>10</span></label>
+              <input id="of-qty" name="qty" type="number" min="1" step="1" inputmode="numeric" class="qty-other" placeholder="Other" aria-label="Number of boards">
+            </div>
+          </div>
+        </div>
+        <fieldset class="iq-row">
+          <legend class="k">Layers <small>Copper layers</small></legend>
+          <div class="chips" data-chips="layers">
+            <label class="chip"><input type="radio" name="layers" value="1"><span>1</span></label>
+            <label class="chip"><input type="radio" name="layers" value="2"><span>2</span></label>
+            <label class="chip"><input type="radio" name="layers" value="4"><span>4</span></label>
+            <label class="chip"><input type="radio" name="layers" value="6"><span>6</span></label>
+            <label class="chip"><input type="radio" name="layers" value="8+"><span>8+</span></label>
+            <label class="chip" data-last="1"><input type="radio" name="layers" value="Not sure"><span>Not sure</span></label>
+          </div>
+        </fieldset>
+        <div class="iq-row">
+          <span class="k" id="size-k">Size <small>Optional</small></span>
+          <div class="pair" role="group" aria-labelledby="size-k">
+            <input id="of-w" name="board_w" type="number" min="1" max="1000" step="0.1" inputmode="decimal" placeholder="Width" aria-label="Board width in mm">
+            <span class="x" aria-hidden="true">×</span>
+            <input id="of-h" name="board_h" type="number" min="1" max="1000" step="0.1" inputmode="decimal" placeholder="Height" aria-label="Board height in mm">
+            <span class="u">mm</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="iq-sec" aria-labelledby="s-asm">
+        <h2 id="s-asm">03 · Assembly</h2>
+        <fieldset class="iq-row">
+          <legend class="k">Parts on</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="sides" value="Single-sided"><span>One side</span></label>
+            <label class="chip"><input type="radio" name="sides" value="Double-sided"><span>Both sides</span></label>
+            <label class="chip"><input type="radio" name="sides" value="Not sure"><span>Not sure</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="iq-row">
+          <legend class="k">Parts</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="parts" value="Please source the parts from my BOM"><span>Source from my BOM</span></label>
+            <label class="chip"><input type="radio" name="parts" value="I'll supply the parts"><span>I'll supply them</span></label>
+            <label class="chip"><input type="radio" name="parts" value="A mix of both"><span>A mix of both</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="iq-row">
+          <legend class="k">Design review</legend>
+          <div>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="review" value="DFA check only (included)" checked><span>DFA check <em>Included</em></span></label>
+              <label class="chip"><input type="radio" name="review" value="Add a full design review (paid add-on)"><span>Full design review <em>Add-on</em></span></label>
+            </div>
+            <p class="hint">Every order gets a DFA check for footprints, missing parts and polarity. A full review adds schematic and layout feedback from our engineers.</p>
+          </div>
+        </fieldset>
+      </section>
+
+      <section class="iq-sec" aria-labelledby="s-ship">
+        <h2 id="s-ship">04 · Turnaround and delivery</h2>
+        <fieldset class="iq-row">
+          <legend class="k">Turnaround</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="speed" value="Fastest (1–3 days)"><span>Fastest <em>1–3 days</em></span></label>
+            <label class="chip"><input type="radio" name="speed" value="Within a week"><span>Within a week</span></label>
+            <label class="chip"><input type="radio" name="speed" value="Flexible"><span>Flexible</span></label>
+          </div>
+        </fieldset>
+        <div class="iq-row">
+          <label class="k" for="of-needby">Need by <small>Optional</small></label>
+          <div><input id="of-needby" name="need_by" type="date" style="max-width:220px"></div>
+        </div>
+        <fieldset class="iq-row">
+          <legend class="k">Delivery</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="delivery" value="Ship to me"><span>Ship to me</span></label>
+            <label class="chip"><input type="radio" name="delivery" value="Local pickup (if you're nearby)"><span>Local pickup <em>Los Angeles</em></span></label>
+          </div>
+        </fieldset>
+      </section>
+
+      <section class="iq-sec" aria-labelledby="s-you">
+        <h2 id="s-you">05 · Your details</h2>
+        <div class="grid2">
+          <div><label for="of-name">Name</label><input id="of-name" name="name" type="text" placeholder="Jane Doe" autocomplete="name" required></div>
+          <div><label for="of-email">Email</label><input id="of-email" name="email" type="email" placeholder="jane@company.com" autocomplete="email" required></div>
+          <div><label for="of-company">Company, lab or team <span class="opt">(optional)</span></label><input id="of-company" name="company" type="text" placeholder="Acme Robotics" autocomplete="organization"></div>
+          <div><label for="of-phone">Phone <span class="opt">(optional)</span></label><input id="of-phone" name="phone" type="tel" autocomplete="tel"></div>
+          <div class="full"><label for="of-notes">Anything else? <span class="opt">(optional)</span></label><textarea id="of-notes" name="notes" placeholder="Special requirements, test points, deadlines, questions..."></textarea></div>
+        </div>
+      </section>
+    </form>
+
+    <aside class="iq-side" aria-label="Quote summary">
+      <div class="sum">
+        <div class="sum-head"><span class="label">Your quote</span><h2 style="margin-top:6px">Summary</h2></div>
+        <dl>
+          <div hidden style="display:contents"><dt>Design</dt><dd data-sum="design"></dd></div>
+          <dt>Files</dt><dd data-sum="files"></dd>
+          <dt>Boards</dt><dd data-sum="qty"></dd>
+          <dt>Layers</dt><dd data-sum="layers"></dd>
+          <dt>Size</dt><dd data-sum="size"></dd>
+          <dt>Parts on</dt><dd data-sum="sides"></dd>
+          <dt>Parts</dt><dd data-sum="parts"></dd>
+          <dt>Review</dt><dd data-sum="review"></dd>
+          <dt>Turnaround</dt><dd data-sum="speed"></dd>
+          <dt>Need by</dt><dd data-sum="need_by"></dd>
+          <dt>Delivery</dt><dd data-sum="delivery"></dd>
+        </dl>
+        <div class="sum-price">
+          <div class="line"><span>Price</span><b>In your quote</b></div>
+          <p>We check your files and email a price and timeline, usually within a day.</p>
+          <p class="promo-line">Holiday offer: 50% off assembly on orders placed by Jan 31. Components at cost.</p>
+        </div>
+        <div class="sum-go">
+          <p id="of-error" class="err" role="alert" hidden></p>
+          <button id="of-submit" class="btn primary" type="submit" form="order-form">Request quote</button>
+          <p class="fine-print">By submitting, you agree to our <a href="/terms/">Terms</a> and <a href="/privacy/">Privacy Policy</a>. No payment now.</p>
+        </div>
+      </div>
+      <div class="side-card">
+        <span class="mono" style="color:var(--blue)">WHAT HAPPENS NEXT</span>
+        <ul class="list">
+          <li>We run a DFA check on your design</li>
+          <li>You approve the quote and pay by invoice</li>
+          <li>We build in 1–3 days once parts arrive</li>
+          <li>We ship anywhere in the US</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <div id="order-done" class="iq-done" hidden tabindex="-1">
+    <span class="label">Request received</span>
+    <h2 style="margin-top:12px">Thanks, your request is in.</h2>
+    <p>Here's what happens next:</p>
+    <ol><li>We review your files and email you a quote and timeline, usually within a day.</li>
+    <li>If it looks good, reply to approve and we'll send an invoice. Pay by card or bank transfer from the link in the email, with no account needed. Paying through your school? Send us your PO number and we'll put it on the invoice.</li>
+    <li>We order parts and build your boards.</li></ol>
+    <p>Your reference is <strong id="order-id"></strong>. Questions? Email <a href="mailto:anthony@banditcircuits.com">anthony@banditcircuits.com</a>.</p>
+  </div>
+  </div>
+</main>
+<footer id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <div class="label">Contact</div>
+        <h2 style="margin-top:12px">Questions first?</h2>
+        <div class="rows">
+          <a class="big" href="mailto:anthony@banditcircuits.com">anthony@banditcircuits.com</a>
+          <span class="mono">+1 301-412-9199 · Los Angeles, CA</span>
+          <a class="big" href="mailto:trevor@banditcircuits.com">trevor@banditcircuits.com</a>
+          <span class="mono">+1 718-753-9323 · Los Angeles, CA</span>
+          <a class="big" href="mailto:arjun@banditcircuits.com">arjun@banditcircuits.com</a>
+        </div>
+      </div>
+    </div>
+    <div class="fine"><span>© 2026 Bandit Circuits</span><span><a href="/quote/">Get a quote</a> · <a href="/prototype-pcb-assembly/">Prototype</a> · <a href="/quick-turn-pcb-assembly/">Quick-turn</a> · <a href="/low-volume-pcb-assembly/">Low-volume</a> · <a href="/student-teams/">Student teams</a></span><span class="mono">Ships nationwide</span></div>
+    <div class="fine legal-row"><span>Bandit Circuits is operated by Anthony-Lee Sanchez · 8700 Pershing Drive, Playa del Rey, CA 90293, USA · <a href="mailto:anthony@banditcircuits.com">anthony@banditcircuits.com</a></span><span><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/refunds/">Refunds</a> · <a href="/cookies/">Cookies</a></span></div>
+  </div>
+</footer>
+<script src="/assets/quote-next.js"></script>
+</body>
+</html>
