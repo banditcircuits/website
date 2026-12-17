@@ -1,0 +1,25 @@
+# Bandit Circuits order handler (Cloudflare Worker)
+# Takes quote requests from banditcircuits.com, saves each order and its
+# design files to R2, and emails anthony@banditcircuits.com when email is set up.
+name = "bandit-orders"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+# Sites allowed to send orders here (comma-separated)
+ALLOWED_ORIGINS = "https://banditcircuits.com,https://www.banditcircuits.com"
+NOTIFY_TO = "anthony@banditcircuits.com"
+# Sender for order emails. Works once banditcircuits.com is set up in Cloudflare Email Service.
+NOTIFY_FROM = "orders@banditcircuits.com"
+
+[[r2_buckets]]
+binding = "ORDERS"
+bucket_name = "bandit-orders"
+
+# Order emails. Uncomment once banditcircuits.com is onboarded in Cloudflare
+# Email Service and anthony@banditcircuits.com is a verified destination.
+# Until then, orders are still saved to R2; only the email is skipped.
+# [[send_email]]
+# name = "MAIL"
+# destination_address = "anthony@banditcircuits.com"
