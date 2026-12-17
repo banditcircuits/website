@@ -1,0 +1,54 @@
+{
+  "schema_version": "1",
+  "assembler": {
+    "name": "Bandit Circuits",
+    "url": "https://banditcircuits.com",
+    "location": "Los Angeles, CA, USA",
+    "ships_to": ["US"],
+    "contact": "anthony@banditcircuits.com"
+  },
+  "service": {
+    "type": "pcb_assembly",
+    "order_quantity": { "min": 1, "max": 10, "unit": "boards" },
+    "typical_build_days": { "min": 1, "max": 3, "note": "After parts arrive" },
+    "quote": { "type": "manual", "typical_response": "usually within a day" },
+    "dfa_check": "included with every order",
+    "design_review": "optional paid add-on",
+    "parts": ["sourced from your BOM", "customer-supplied", "mix of both"],
+    "stencil": { "required": false, "note": "Encouraged for fine-pitch parts and faster turnaround" }
+  },
+  "assembly": {
+    "board_sides": ["single", "double"],
+    "smt": true,
+    "through_hole": true,
+    "mixed_smt_tht": true,
+    "passives": { "min_imperial_size": "0201" },
+    "leaded_ics": {
+      "packages": ["SOIC", "SSOP", "TSSOP", "MSOP", "QFP", "LQFP", "TQFP"],
+      "min_pitch_mm": 0.4
+    },
+    "leadless_ics": {
+      "packages": ["QFN", "DFN"],
+      "min_pitch_mm": 0.5,
+      "min_pitch_mm_with_stencil": 0.4
+    },
+    "discretes": ["SOT-23", "SOT-223", "SOT-323", "SOT-523", "SOT-563", "SOD-123", "SOD-323", "SMA", "SMB", "SMC", "DPAK", "D2PAK"],
+    "modules": ["castellated"],
+    "not_supported": ["BGA", "LGA", "passives smaller than 0201"]
+  },
+  "handoff": {
+    "method": "GET",
+    "url": "https://banditcircuits.com/protoflow/",
+    "params": {
+      "ref": "ProtoFlow order or project id (required, up to 100 characters)",
+      "files": "https URL of a zip with Gerbers, BOM and pick-and-place (required; must stay downloadable for at least 7 days)",
+      "design": "Design name shown to the customer (optional)",
+      "qty": "Number of boards, 1 to 10 (optional)",
+      "layers": "Copper layer count (optional)",
+      "sides": "Assembly sides: 1 or 2 (optional)",
+      "w": "Board width in mm (optional)",
+      "h": "Board height in mm (optional)"
+    },
+    "example": "https://banditcircuits.com/protoflow/?ref=PF-12345&design=Sensor%20Board&files=https%3A%2F%2Fexample.com%2Fpf-12345.zip&qty=5&layers=2&sides=1&w=30.1&h=20.1"
+  }
+}
