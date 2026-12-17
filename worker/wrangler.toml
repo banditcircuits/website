@@ -1,6 +1,6 @@
 # Bandit Circuits order handler (Cloudflare Worker)
 # Takes quote requests from banditcircuits.com, saves each order and its
-# design files to R2, and emails anthony@banditcircuits.com when email is set up.
+# design files to R2, and emails the team at the addresses in NOTIFY_TO.
 name = "website"
 main = "src/index.js"
 compatibility_date = "2026-12-01"
@@ -9,7 +9,9 @@ workers_dev = true
 [vars]
 # Sites allowed to send orders here (comma-separated)
 ALLOWED_ORIGINS = "https://banditcircuits.com,https://www.banditcircuits.com"
-NOTIFY_TO = "anthony@banditcircuits.com"
+# Who gets order emails (comma-separated). Each must be a verified destination
+# address in Cloudflare (Email Service > Email Routing > Destination addresses).
+NOTIFY_TO = "anthony@banditcircuits.com,trevor@banditcircuits.com,info@banditcircuits.com"
 # Sender for order emails. Works once banditcircuits.com is set up in Cloudflare Email Service.
 NOTIFY_FROM = "orders@banditcircuits.com"
 
@@ -17,9 +19,13 @@ NOTIFY_FROM = "orders@banditcircuits.com"
 binding = "ORDERS"
 bucket_name = "bandit-orders"
 
-# Order emails. Uncomment once banditcircuits.com is onboarded in Cloudflare
-# Email Service and anthony@banditcircuits.com is a verified destination.
-# Until then, orders are still saved to R2; only the email is skipped.
-# [[send_email]]
-# name = "MAIL"
-# destination_address = "anthony@banditcircuits.com"
+# Order emails. Needs banditcircuits.com onboarded in Cloudflare Email Service
+# (sending only; Email Routing stays off so Google Workspace keeps receiving mail).
+[[send_email]]
+name = "MAIL"
+allowed_destination_addresses = [
+  "anthony@banditcircuits.com",
+  "trevor@banditcircuits.com",
+  "info@banditcircuits.com",
+]
+allowed_sender_addresses = ["orders@banditcircuits.com"]
