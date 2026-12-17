@@ -4,8 +4,8 @@
 //   Saves the order to R2 at orders/<id>/order.json and each design file at
 //   orders/<id>/files/<name>. For ProtoFlow orders with a files_url, the zip is
 //   copied from ProtoFlow into R2 so the order doesn't depend on their link.
-//   Emails NOTIFY_TO if the MAIL binding is set up. Returns { ok, id }.
-// GET /health   returns { ok: true } so you can check the Worker is up.
+//   Emails everyone in NOTIFY_TO (comma-separated) if the MAIL binding is set up. Returns { ok, id }.
+// GET /health   returns { ok: true, email, notify } so you can check the Worker is up and email is wired.
 
 const MAX_FILES = 10;
 const MAX_TOTAL_UPLOAD = 50 * 1024 * 1024; // 50 MB across all uploaded files
@@ -30,7 +30,7 @@ export default {
       return new Response(null, { status: cors ? 204 : 403, headers: cors || {} });
     }
     if (url.pathname === '/health' && request.method === 'GET') {
-      return json({ ok: true }, 200, cors);
+      return json({ ok: true, email: Boolean(env.MAIL), notify: notifyList(env).length }, 200, cors);
     }
     if (url.pathname !== '/orders' || request.method !== 'POST') {
       return json({ ok: false, error: 'Not found' }, 404, cors);
@@ -113,21 +113,36 @@ export default {
     });
 
     // Email is best-effort: the order is already saved.
-    if (env.MAIL && env.NOTIFY_TO && env.NOTIFY_FROM) {
+    // The result goes in email.json next to the order, so a failed email can be spotted in R2.
+    const to = notifyList(env);
+    if (env.MAIL && to.length && env.NOTIFY_FROM) {
       ctx.waitUntil(
         env.MAIL.send({
-          from: env.NOTIFY_FROM,
-          to: env.NOTIFY_TO,
+          from: { email: env.NOTIFY_FROM, name: 'Bandit Circuits orders' },
+          to,
           replyTo: order.email,
           subject: `New quote request ${id}: ${order.name}${order.source === 'protoflow' ? ' (ProtoFlow)' : ''}`,
           text: emailText(order),
-        }).catch(() => {})
+        })
+          .then((r) => ({ ok: true, to, messageId: r && r.messageId }))
+          .catch((e) => {
+            console.error('order email failed', e && e.code, e && e.message);
+            return { ok: false, to, code: (e && e.code) || 'UNKNOWN', message: String((e && e.message) || e).slice(0, 300) };
+          })
+          .then((result) => env.ORDERS.put(prefix + 'email.json', JSON.stringify(result, null, 2), {
+            httpMetadata: { contentType: 'application/json' },
+          }))
+          .catch(() => {})
       );
     }
 
     return json({ ok: true, id }, 200, cors);
   },
 };
+
+function notifyList(env) {
+  return (env.NOTIFY_TO || '').split(',').map((s) => s.trim()).filter(Boolean);
+}
 
 function corsHeaders(origin, env) {
   const allowed = (env.ALLOWED_ORIGINS || '').split(',').map((s) => s.trim()).filter(Boolean);

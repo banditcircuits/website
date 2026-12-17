@@ -24,9 +24,25 @@ Endpoints:
 3. **Worker address:** after the first deploy, copy the `*.workers.dev` address and put it in the
    `data-endpoint` attribute of the form in `quote/new/index.html`.
 
-## Switching on order emails (later)
+## Order emails
 
-Cloudflare sends email only from a domain set up in its Email Service, so banditcircuits.com
-has to be added to the Cloudflare account first. Then verify anthony@banditcircuits.com as a
-destination address and uncomment the `[[send_email]]` block in `wrangler.toml`.
-On the free plan, email goes only to verified addresses, which is all this needs.
+Each order is emailed from orders@banditcircuits.com to everyone in `NOTIFY_TO`
+(anthony@, trevor@ and info@banditcircuits.com), with Reply-To set to the customer.
+The result of each send is saved next to the order as `email.json`, and
+`GET /health` shows `"email": true` once the email binding is live.
+
+One-time setup, in this order:
+
+1. **Add banditcircuits.com to Cloudflare** (Add a domain, Free plan). Before you continue,
+   check that the imported DNS records match the ones at Squarespace: the Google Workspace
+   MX records, every TXT record (SPF, Google DKIM, DMARC, site verification), and the
+   GitHub Pages A records and `www` CNAME. Set the GitHub Pages records to DNS only (grey cloud).
+2. **Switch nameservers at Squarespace** to the two Cloudflare gives you (turn off DNSSEC
+   at Squarespace first if it is on). Wait until Cloudflare shows the domain as Active.
+3. **Turn on sending:** Compute > Email Service > Email Sending, onboard banditcircuits.com.
+   This adds records under `cf-bounce` only. Don't turn on Email Routing for the domain:
+   it replaces the MX records and Gmail would stop receiving mail.
+4. **Verify the three addresses:** Email Service > Email Routing > Destination addresses,
+   add each one and click the link in the email Cloudflare sends.
+
+On the Workers Free plan, Cloudflare only sends to verified destination addresses.
