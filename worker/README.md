@@ -17,8 +17,10 @@ Endpoints:
 
 1. **R2 bucket:** Storage & databases > R2 Object Storage > Create bucket, named `bandit-orders`.
 2. **Deploy from GitHub:** Compute > Workers & Pages > Create > Import a repository, pick
-   `banditcircuits/website`, and set the root directory to `worker`. Leave the deploy command as
-   `npx wrangler deploy`. Every merge to `main` then redeploys the Worker.
+   `banditcircuits/website`, name the Worker `website`, and set the root directory to `worker`
+   (Settings > Build > Build configuration). Leave the deploy command as `npx wrangler deploy`.
+   The Worker's name in the dashboard has to match `name` in `wrangler.toml`, or the build stops.
+   Every merge to `main` then redeploys the Worker.
 3. **Worker address:** after the first deploy, copy the `*.workers.dev` address and put it in the
    `data-endpoint` attribute of the form in `quote/new/index.html`.
 

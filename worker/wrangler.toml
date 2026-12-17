@@ -1,7 +1,7 @@
 # Bandit Circuits order handler (Cloudflare Worker)
 # Takes quote requests from banditcircuits.com, saves each order and its
 # design files to R2, and emails anthony@banditcircuits.com when email is set up.
-name = "bandit-orders"
+name = "website"
 main = "src/index.js"
 compatibility_date = "2026-12-01"
 workers_dev = true
