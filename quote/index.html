@@ -21,19 +21,19 @@
 <script src="/assets/a11y.js"></script>
 <style>
 .quote-wrap{display:grid;grid-template-columns:1.4fr .6fr;gap:48px;align-items:start;padding-block:56px 88px}
-.quote-form{background:#f7faf8;border-radius:10px;padding:8px 24px;min-height:600px}
+.quote-form{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 24px;min-height:600px}
 .quote-side .card{border:1px solid var(--line);border-radius:8px}
 @media (max-width:820px){.quote-wrap{grid-template-columns:1fr}}
 .of{display:grid;gap:20px;padding:16px 0}
 .of label,.of legend{font-weight:600;display:block;margin-bottom:6px}
 .of .hint{color:var(--muted);font-size:14px;margin:0 0 8px}
-.of input[type=text],.of input[type=email],.of input[type=tel],.of input[type=number],.of input[type=date],.of textarea{width:100%;box-sizing:border-box;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:#fff}
+.of input[type=text],.of input[type=email],.of input[type=tel],.of input[type=number],.of input[type=date],.of textarea{width:100%;box-sizing:border-box;font:inherit;padding:10px 12px;border:1px solid #2a353d;border-radius:6px;background:var(--paper);color:var(--ink)}
 .of textarea{min-height:110px}
 .of fieldset{border:0;padding:0;margin:0}
 .of .opt{display:flex;gap:8px;align-items:center;font-weight:400;margin:4px 0}
 .of .req{color:var(--muted);font-weight:400}
 .of .trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.of .err{color:#b42318;font-weight:600}
+.of .err{color:#ff8a80;font-weight:600}
 .of button[disabled]{opacity:.6;cursor:wait}
 .of-done{padding:24px 0}
 [hidden]{display:none!important}
